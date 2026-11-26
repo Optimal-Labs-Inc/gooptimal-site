@@ -1,0 +1,169 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import GatewayCanvas from "../components/GatewayCanvas.astro";
+import VetBadge from "../components/VetBadge.astro";
+
+// The mission, in the founder's voice. Service facts are limited to what Ryan
+// has approved for public use: Air Force 2005 to 2014, enlisted after 9/11,
+// Security Forces, deployments to Afghanistan, Iraq and the Middle East, and
+// service-disabled veteran. No clearances, units, or commands, by his request.
+
+const missionSchema = {
+  "@context": "https://schema.org",
+  "@type": "AboutPage",
+  name: "Mission | Optimal",
+  url: "https://gooptimal.io/mission",
+  description:
+    "Optimal exists to protect America, our allies, and the critical infrastructure they depend on. A letter from founder and CEO Ryan Gutwein, a service-disabled U.S. Air Force veteran.",
+  author: {
+    "@type": "Person",
+    name: "Ryan Gutwein",
+    jobTitle: "Founder & Chief Executive Officer",
+    url: "https://gooptimal.io/team",
+  },
+  publisher: { "@type": "Organization", name: "Optimal", url: "https://gooptimal.io" },
+};
+---
+
+<Layout
+  title="Mission | Protecting America, our allies, and critical infrastructure | Optimal"
+  description="Optimal exists to protect America, our allies, and the critical infrastructure they depend on. Founder Ryan Gutwein, a service-disabled Air Force veteran, on why the company exists, who it protects, and where the 9line name comes from."
+  keywords="Optimal mission, protect America, allies, critical infrastructure security, veteran-owned cybersecurity, SDVOSB, Ryan Gutwein, 9line, governed AI, defense industrial base"
+  breadcrumbs={[{ name: "Home", href: "/" }]}
+  jsonLd={[missionSchema]}
+>
+  <Header />
+
+  <section class="hero relative">
+    <div class="glow"></div>
+    <GatewayCanvas variant="hero" />
+    <div class="hero-scrim" aria-hidden="true"></div>
+    <div class="container z">
+      <span class="eyebrow">Mission</span>
+      <h1 class="display">Protect America, our allies,<br /><span class="grad">and the infrastructure they depend on.</span></h1>
+    </div>
+  </section>
+
+  <section class="section--tight letter-wrap">
+    <div class="container letter-grid">
+      <aside class="byline">
+        <img class="photo" src="/team/ryan-gutwein.jpg" alt="Ryan Gutwein, founder and CEO of Optimal" width="96" height="96" loading="lazy" />
+        <p class="by-name">Ryan Gutwein</p>
+        <p class="by-role muted">Founder &amp; CEO</p>
+        <p class="by-role muted">U.S. Air Force, 2005 to 2014</p>
+      </aside>
+
+      <article class="letter">
+        <p>
+          I enlisted in the Air Force after September 11. From 2005 to 2014 I served in Security
+          Forces and deployed to Afghanistan, Iraq and across the Middle East. The work was
+          protecting people and the bases they operated from. I came home a service-disabled
+          veteran, with a clear picture of what a defended perimeter looks like and what it costs
+          to hold one.
+        </p>
+        <p>
+          That perimeter has moved. The systems this country runs on now live in software. Power,
+          water, hospitals, banks, ports and the defense programs that protect all of them depend
+          on code nobody fully inventoried and AI models nobody fully governs. Our adversaries
+          know it, and they are using AI to find weak points faster than most teams can close them.
+        </p>
+        <p>
+          Optimal exists to protect America, our allies, and the critical infrastructure they
+          depend on. Every product and engagement points at that.
+        </p>
+
+        <h2 class="letter-h">What we do about it</h2>
+        <p>
+          We build governed AI infrastructure that keeps running when something upstream fails,
+          deployed in your cloud, on premises or fully air-gapped. We use AI to detect AI-driven
+          and emerging threats on every request, then attack the same systems ourselves to find
+          what detection missed. Underneath both, we secure the supply chain across the whole
+          stack: source code, open-source packages, container images and the models themselves.
+        </p>
+
+        <h2 class="letter-h">Where 9line comes from</h2>
+        <p>
+          In the military, a 9-line is the standard format for requesting support. Nine lines,
+          always in the same order, so the people on the other end know exactly what is needed
+          and where. When things are moving fast, that discipline saves lives.
+        </p>
+        <p>
+          Our supply-chain platform carries the name because it does the same job for software.
+          It takes thousands of raw vulnerability findings, works out which ones an attacker can
+          actually reach, and gives your team the short list that needs action, with the evidence
+          for each call. Our products take their names from that world. It is where we learned
+          the habits.
+        </p>
+
+        <h2 class="letter-h">How we work</h2>
+        <p>
+          You own the environment, the data and the keys. We call that sovereign by default. Our
+          reference architecture is public, so you can read what we will build before we build
+          it. We build systems to stand up to independent assessment and leave the assessing to
+          someone independent.
+        </p>
+        <p>
+          Optimal is an SBA-certified Service-Disabled Veteran-Owned Small Business. The people who
+          scope your work are the people who do it, and I run the scoping calls myself. If you are
+          responsible for a system that cannot fail, I want to hear about it.
+        </p>
+        <p class="sign">Ryan Gutwein<br /><span class="muted">Founder and CEO, Optimal, LLC</span></p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section--tight vetstrip">
+    <div class="container vet-inner">
+      <VetBadge size={88} />
+      <div class="cta-row">
+        <a href="/contact" class="btn btn-primary">Book a scoping call →</a>
+        <a href="/nineline" class="btn btn-ghost">See 9line</a>
+      </div>
+    </div>
+  </section>
+
+  <Footer />
+</Layout>
+
+<style>
+  .hero { padding: clamp(72px, 11vw, 130px) 0 clamp(36px, 5vw, 60px); }
+  .hero .eyebrow { margin-bottom: 22px; }
+  .hero h1 { max-width: 20ch; }
+  .hero-scrim {
+    position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background: linear-gradient(90deg, rgba(8,9,13,0.92) 0%, rgba(8,9,13,0.66) 52%, rgba(8,9,13,0) 82%);
+  }
+
+  .letter-wrap { border-top: 1px solid var(--rule); }
+  .letter-grid { display: grid; gap: 34px; }
+  .byline { display: grid; gap: 4px; align-content: start; }
+  .photo {
+    width: 96px; height: 96px; border-radius: 50%; object-fit: cover;
+    border: 1px solid var(--rule-strong); margin-bottom: 12px;
+  }
+  .by-name { font-family: var(--font-display); font-weight: 600; color: var(--text); }
+  .by-role { font-size: 13.5px; }
+
+  .letter { max-width: 66ch; }
+  .letter p {
+    color: var(--text-dim); font-size: clamp(16px, 1.9vw, 18px); line-height: 1.8;
+    margin: 0 0 20px;
+  }
+  .letter-h {
+    font-family: var(--font-display); font-size: clamp(1.2rem, 2.4vw, 1.5rem);
+    color: var(--text); letter-spacing: -0.01em; margin: 38px 0 14px;
+  }
+  .sign { margin-top: 32px !important; color: var(--text) !important; font-weight: 600; }
+  .sign .muted { font-weight: 400; font-size: 14px; }
+
+  .vetstrip { background: var(--surface); border-top: 1px solid var(--rule); }
+  .vet-inner { display: flex; flex-wrap: wrap; gap: 26px 40px; align-items: center; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 14px; }
+
+  @media (min-width: 900px) {
+    .letter-grid { grid-template-columns: 200px 1fr; gap: 64px; }
+    .byline { position: sticky; top: 110px; }
+  }
+</style>

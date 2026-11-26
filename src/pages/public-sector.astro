@@ -5,10 +5,11 @@ import Footer from "../components/Footer.astro";
 import GatewayCanvas from "../components/GatewayCanvas.astro";
 import VetBadge from "../components/VetBadge.astro";
 
-// State, local, and education. Deliberately NOT led by federal compliance
-// framing: a county CIO or a district CISO is not buying a defense-contract
-// obligation, they are buying governed AI, cloud security, and protection for
-// the data regimes that already apply to them.
+// Public sector and healthcare: state and local government, utilities, water,
+// healthcare and financial services. A calmer register than the homepage, and
+// deliberately not led by federal compliance framing. These teams are buying
+// AI governance, cloud security, and protection for the data rules that
+// already apply to them.
 
 const clouds = [
   { name: "Microsoft Azure", svc: "Azure OpenAI Service" },
@@ -20,58 +21,58 @@ const services = [
   {
     idx: "01",
     accent: "var(--sunset)",
-    title: "AI security & governance",
-    body: "An honest read on the AI already running in your organization — the sanctioned deployments and the ones nobody approved. We assess what is exposed, threat-model what is planned, and write acceptable-use guardrails your staff will actually follow instead of route around.",
+    title: "AI security and governance",
+    body: "A clear read on the AI already in use across your organization, approved or not. We assess what is exposed, threat-model what is planned, and write acceptable-use rules your staff can follow. Where it helps, we stand up governed access to the models in the cloud you already license.",
   },
   {
     idx: "02",
     accent: "var(--steel)",
-    title: "Governed access to frontier models",
-    body: "One authenticated gateway to the models already available in the cloud you license. Per-key identity and rate limits, fail-closed prompt and response guardrails, default-deny egress, and a request-ID-joined audit trail. No new vendor, no new procurement, no SDK rewrite.",
+    title: "Cloud security",
+    body: "Review and hardening of the cloud you already run: identity and access, logging, network egress, and the small misconfigurations that become public incidents. Each finding comes with the fix and a retest.",
   },
   {
     idx: "03",
     accent: "var(--coral)",
-    title: "Cloud security",
-    body: "Review and hardening of the cloud you already run — identity and access, logging, network egress, and the quiet misconfigurations that turn into a public-records incident. Findings come with the fix and a retest, not a spreadsheet.",
+    title: "Data protection",
+    body: "Controls scoped to the data you actually hold, whether that is criminal justice information, patient records, cardholder data or customer financial records. We map where it lives, where it flows, and where AI tools can reach it.",
   },
   {
     idx: "04",
     accent: "var(--seafoam)",
     title: "IT risk advisory",
-    body: "Where the risk actually is, in priority order, written for a council, a board, or a cabinet — not for a security team. Engineering-grounded, tied to real attack paths, and scoped to a public-sector budget cycle.",
+    body: "Where your risk sits, in priority order, written for a council, a board or a cabinet. Tied to real attack paths and sized to your budget cycle and the team you have.",
   },
 ];
 
-const regimes = ["CJIS", "HIPAA", "PCI DSS", "FERPA", "State privacy statutes", "Public records law"];
+const regimes = ["CJIS", "HIPAA", "PCI DSS", "GLBA", "NERC CIP", "FERPA", "State privacy law"];
 
 const audience = [
-  { k: "State agencies", v: "Health and human services, transportation, revenue, and the enterprise IT shops that serve all of them." },
-  { k: "Counties & cities", v: "Where one team runs everything from the 911 center to the permit portal, and the AI questions arrive faster than headcount." },
-  { k: "K-12 districts", v: "Student data under FERPA, staff adopting AI tools independently, and a security team that is often one person." },
-  { k: "Higher education", v: "Research data, health systems, and a user population that will find the ungoverned path if the governed one is slower." },
+  { k: "State and local government", v: "Agencies, counties and cities where one small team runs everything from the 911 center to the permit portal." },
+  { k: "Utilities and water systems", v: "Operators keeping power and water running with lean IT staff and operational systems that cannot go down for a patch window." },
+  { k: "Healthcare", v: "Hospitals, clinics and health departments holding patient data under HIPAA while clinicians try AI tools on their own." },
+  { k: "Financial services", v: "Banks, credit unions and insurers with cardholder and customer data, examiners to answer to, and AI arriving through every vendor." },
 ];
 
 const faqs = [
   {
     q: "Do we have to buy a new AI platform?",
-    a: "No — and that is usually the point. If you already license Microsoft Azure, Amazon Web Services, or Google Cloud, the frontier models are already available to you through Azure OpenAI Service, Amazon Bedrock, or Google Vertex AI. Optimal builds the governed, audited access layer on top of the cloud you already pay for, inside your own tenant. No new vendor, no new procurement cycle.",
+    a: "Usually not. If you already license Microsoft Azure, Amazon Web Services or Google Cloud, frontier models are available to you through Azure OpenAI Service, Amazon Bedrock or Google Vertex AI. We build the governed, audited access layer on the cloud you already pay for, inside your own tenant.",
   },
   {
     q: "Our staff are already using AI tools we never approved. Where do we start?",
-    a: "That is the normal starting condition, and banning the capability does not work — people who have a real reason to use it will find an ungoverned path. We start by finding what is actually in use and what data is reaching it, then make the governed path the fastest one: one authenticated gateway, guardrails that catch sensitive data before a request leaves your boundary, and an audit trail you can produce when someone asks.",
+    a: "Most organizations start there. Bans tend to push the use somewhere you cannot see. We first find what is in use and what data is reaching it. Then we make the approved path the easy one: a single sign-in, guardrails that catch sensitive data before it leaves, and a log you can produce when someone asks.",
   },
   {
-    q: "How does this work with CJIS, HIPAA, PCI, or FERPA data?",
-    a: "Those regimes do not stop applying because the request went to a model. The gateway sits between your users and the model, so prompt and response inspection, PII and secret detection, and default-deny egress all happen inside your boundary before anything leaves it — and every call is logged with a request ID you can join to your existing records. We scope the controls to the data you actually hold rather than to a generic checklist.",
+    q: "How does this work with CJIS, HIPAA or PCI data?",
+    a: "Those rules still apply when the request goes to a model. The gateway sits between your users and the model, so prompt and response inspection, PII and secret detection, and egress control all happen inside your boundary. Every call is logged with a request ID you can match to your existing records.",
   },
   {
-    q: "Can you work with our existing cloud and security team?",
-    a: "Yes. Everything we build is self-hostable and yours to operate — the reference architecture is open source, so your engineers can read exactly what we are standing up before we stand it up, and keep running it after we leave. We are not trying to become a dependency you cannot remove.",
+    q: "Can you work alongside our IT and security staff?",
+    a: "Yes. Everything we build is yours to run. The reference architecture is open source, so your engineers can read it before we start and keep operating it after we finish.",
   },
   {
     q: "Is Optimal eligible for set-aside or small-business contracting?",
-    a: "Optimal, LLC is an SBA-certified Service-Disabled Veteran-Owned Small Business (SDVOSB) and Veteran-Owned Small Business (VOSB), listed on the SBA certification registry, and eligible for SDVOSB and VOSB set-aside contracts. Many state and local programs recognize veteran-owned status in their own procurement preferences — we are happy to work through your specific vehicle or to team with an existing prime.",
+    a: "Optimal, LLC is an SBA-certified Service-Disabled Veteran-Owned Small Business (SDVOSB) and Veteran-Owned Small Business (VOSB). Many state and local programs recognize veteran-owned status in their own purchasing rules. We can work through your vehicle or team with an existing prime.",
   },
 ];
 
@@ -88,23 +89,23 @@ const faqSchema = {
 const serviceSchema = {
   "@context": "https://schema.org",
   "@type": "Service",
-  name: "AI security and governed AI access for state, local, and education",
-  serviceType: "AI security, cloud security, and governed AI access for the public sector",
+  name: "AI security, cloud security and data protection for the public sector and healthcare",
+  serviceType: "AI security and governance, cloud security, data protection, and IT risk advisory",
   provider: { "@type": "Organization", name: "Optimal", url: "https://gooptimal.io" },
-  areaServed: "United States state and local government and education",
+  areaServed: "United States",
   audience: {
     "@type": "Audience",
-    audienceType: "State agencies, county and municipal government, K-12 districts, and higher education",
+    audienceType: "State and local government, utilities and water systems, healthcare, and financial services",
   },
   description:
-    "Optimal builds governed, audited access to frontier AI models inside the cloud a public-sector organization already licenses — Azure OpenAI Service, Amazon Bedrock, or Google Vertex AI — and delivers AI security assessment, cloud security, data-protection engineering for CJIS, HIPAA, PCI DSS and FERPA data, and IT risk advisory. An SBA-certified Service-Disabled Veteran-Owned Small Business.",
+    "Optimal provides AI security and governance, cloud security, data protection for CJIS, HIPAA and PCI DSS data, and IT risk advisory to state and local government, utilities, water systems, healthcare and financial services. An SBA-certified Service-Disabled Veteran-Owned Small Business.",
 };
 ---
 
 <Layout
-  title="AI security & governed AI for state, local & education | Optimal"
-  description="Optimal helps state agencies, counties, cities, school districts, and universities adopt AI safely — governed, audited access to frontier models inside the cloud you already license (Azure OpenAI, Amazon Bedrock, Google Vertex AI), plus cloud security, data protection for CJIS, HIPAA, PCI and FERPA data, and IT risk advisory. An SBA-certified SDVOSB."
-  keywords="SLED AI security, state and local government AI, K-12 AI governance, higher education AI security, public sector AI governance, governed AI access, Azure OpenAI, Amazon Bedrock, Google Vertex AI, CJIS, HIPAA, PCI DSS, FERPA, cloud security, IT risk advisory, SDVOSB, veteran-owned small business"
+  title="Public sector & healthcare | AI security, cloud security, data protection | Optimal"
+  description="AI security and governance, cloud security, data protection for CJIS, HIPAA and PCI data, and IT risk advisory for state and local government, utilities, water systems, healthcare and financial services. From Optimal, an SBA-certified SDVOSB."
+  keywords="public sector AI security, state and local government cybersecurity, utility cybersecurity, water system cybersecurity, healthcare AI security, financial services AI governance, AI governance, cloud security, data protection, CJIS, HIPAA, PCI DSS, IT risk advisory, Azure OpenAI, Amazon Bedrock, Google Vertex AI, SDVOSB"
   breadcrumbs={[{ name: "Home", href: "/" }]}
   jsonLd={[serviceSchema, faqSchema]}
 >
@@ -115,24 +116,23 @@ const serviceSchema = {
     <div class="glow"></div>
     <GatewayCanvas variant="hero" />
     <div class="container z">
-      <span class="eyebrow">State, local &amp; education</span>
-      <h1 class="display">AI your organization<br /><span class="grad">can actually approve.</span></h1>
+      <span class="eyebrow">Public sector &amp; healthcare</span>
+      <h1 class="display">Use AI with confidence.<br /><span class="grad">Keep your data where it belongs.</span></h1>
       <p class="lead">
-        Public-sector teams are being handed AI faster than they can govern it. Optimal stands up
-        governed access to the frontier models already sitting inside the cloud you license — one
-        authenticated gateway, guardrails that fail closed, and an audit trail your auditor and your
-        records officer can both read. Then we secure the cloud underneath it.
+        We help state and local government, utilities, water systems, healthcare and financial
+        services adopt AI safely, secure the cloud they already run, and protect the data rules
+        they already answer to.
       </p>
       <p class="hero-caps">
-        Governed AI <span>/</span> Cloud security <span>/</span> Data protection <span>/</span> Risk advisory
+        AI security <span>/</span> Cloud security <span>/</span> Data protection <span>/</span> Risk advisory
       </p>
       <div class="cta-row">
         <a href="/contact" class="btn btn-primary">Book a scoping call →</a>
         <a href="#services" class="btn btn-ghost">See what we do</a>
       </div>
       <div class="hero-meta muted">
+        <span>Sovereign by default</span><span class="dot">•</span>
         <span>Runs in your cloud</span><span class="dot">•</span>
-        <span>No new procurement</span><span class="dot">•</span>
         <span>SDVOSB-certified</span>
       </div>
     </div>
@@ -143,12 +143,12 @@ const serviceSchema = {
     <div class="container z">
       <div class="sec-head wide">
         <span class="ix">Why now</span>
-        <h2 class="h2">The AI is already in your organization.</h2>
+        <h2 class="h2">AI is already in your organization.</h2>
         <p class="lead" style="margin-top:14px;">
-          Someone in your agency has already pasted a case file, a student record, or a draft
-          procurement into a consumer chatbot. Not maliciously — because it was the fastest way to get
-          the work done. Banning the capability does not fix that; it just moves it somewhere you
-          cannot see. The answer is to make the governed path the fast one.
+          Somewhere in your organization, a case note, a patient summary or a customer record has
+          already gone into a consumer chatbot, usually because it was the fastest way to finish
+          the job. We help you see where that is happening and give people an approved option
+          that is just as quick.
         </p>
       </div>
     </div>
@@ -162,9 +162,9 @@ const serviceSchema = {
         <span class="ix">Bring your own cloud</span>
         <h2 class="h2">Already licensed with Azure, AWS, or Google Cloud?<br />The models are already there.</h2>
         <p class="lead" style="margin-top:14px;">
-          You don't need a new vendor to reach frontier models safely. Optimal builds governed, audited
-          access to the models in the cloud you already pay for — inside your own tenant, on contracts
-          you already hold.
+          You can reach frontier models safely without a new vendor. We build governed, audited
+          access to the models in the cloud you already pay for, inside your own tenant and on
+          contracts you already hold.
         </p>
       </div>
       <ul class="clouds">
@@ -187,8 +187,8 @@ const serviceSchema = {
     <div class="container z">
       <div class="sec-head wide">
         <span class="ix">What we do</span>
-        <h2 class="h2">Four ways we help public-sector teams.</h2>
-        <p class="lead" style="margin-top:14px;">Scoped to a public-sector budget cycle and to the team you actually have — not to the security organization a vendor wishes you had.</p>
+        <h2 class="h2">Four ways we help.</h2>
+        <p class="lead" style="margin-top:14px;">Each engagement is sized to your budget cycle and the staff you have today.</p>
       </div>
       <div class="svc-grid">
         {services.map((s) => (
@@ -208,20 +208,19 @@ const serviceSchema = {
     <div class="container z sec-split">
       <div class="sec-head">
         <span class="ix">Data protection</span>
-        <h2 class="h2">The rules don't stop applying because it went to a model.</h2>
+        <h2 class="h2">The same data rules apply when AI is involved.</h2>
       </div>
       <div class="data-body">
         <p>
-          Criminal justice data, patient records, cardholder data, student records — the regimes that
-          already govern how you hold them govern how a model may see them. Most AI incidents in the
-          public sector are not exotic attacks. They are ordinary data leaving a boundary nobody had
-          drawn yet.
+          Criminal justice information, patient records, cardholder data and customer financial
+          records all come with rules about who may see them. Those rules cover a model the same
+          way they cover a person. Most AI incidents in these sectors are ordinary data leaving a
+          boundary nobody had drawn yet.
         </p>
         <p>
-          So we draw it. Prompt and response inspection, PII and secret detection, and default-deny
-          egress all run inside your boundary before anything leaves it, and every call is logged with
-          a request ID you can join to the records you already keep. The controls get scoped to the
-          data you actually hold.
+          We draw it. Prompt and response inspection, PII and secret detection, and egress control
+          run inside your boundary before anything leaves, and every call is logged with a request
+          ID you can match to the records you already keep.
         </p>
         <div class="regimes">
           {regimes.map((r) => <span class="chip">{r}</span>)}
@@ -235,7 +234,7 @@ const serviceSchema = {
     <div class="container z who-inner">
       <div class="who-copy">
         <span class="ix">Who it's for</span>
-        <h2 class="h2">Built for the teams doing this with the staff they have.</h2>
+        <h2 class="h2">For teams doing important work with lean staff.</h2>
         <ul class="aud">
           {audience.map((a) => (
             <li>
@@ -244,12 +243,13 @@ const serviceSchema = {
             </li>
           ))}
         </ul>
+        <p class="muted aud-note">We also work with school districts and universities on the same problems.</p>
       </div>
       <div class="vet-card">
         <VetBadge size={72} />
         <p class="muted">
-          Optimal, LLC is an SBA-certified <strong>Service-Disabled Veteran-Owned Small Business</strong> —
-          eligible for SDVOSB and VOSB set-asides, and available to team with an incumbent prime.
+          Optimal, LLC is an SBA-certified <strong>Service-Disabled Veteran-Owned Small Business</strong>,
+          eligible for SDVOSB and VOSB set-asides and available to team with an incumbent prime.
         </p>
       </div>
     </div>
@@ -261,7 +261,7 @@ const serviceSchema = {
     <div class="container z">
       <div class="sec-head wide">
         <span class="ix">FAQ</span>
-        <h2 class="h2">Questions public-sector teams ask first.</h2>
+        <h2 class="h2">Questions we hear first.</h2>
       </div>
       <div class="faq-list">
         {faqs.map((f) => (
@@ -282,8 +282,8 @@ const serviceSchema = {
     <div class="glow"></div>
     <GatewayCanvas variant="ambient" align="center" density={0.7} />
     <div class="container z cta-inner">
-      <h2 class="display" style="font-size:clamp(2rem,5vw,3.4rem);">Let's govern<br />the AI you already have.</h2>
-      <p class="lead" style="margin:18px auto 0;">Tell us which cloud you run, what data you hold, and what your staff are already doing with AI. We'll scope the work — assessment, governed access, cloud security, or advisory.</p>
+      <h2 class="display" style="font-size:clamp(2rem,5vw,3.4rem);">Start with<br />a conversation.</h2>
+      <p class="lead" style="margin:18px auto 0;">Tell us which cloud you run, what data you hold, and how your staff are using AI today. We'll suggest where to begin: an assessment, cloud security, data protection or advisory.</p>
       <a href="/contact" class="btn btn-primary" style="margin-top:28px;">Book a scoping call →</a>
     </div>
   </section>
@@ -369,6 +369,7 @@ const serviceSchema = {
   .aud li:first-child { border-top: 1px solid var(--rule); }
   .aud-k { font-family: var(--font-display); font-weight: 600; font-size: 1rem; color: var(--text); }
   .aud-v { font-size: 13.5px; line-height: 1.65; }
+  .aud-note { margin-top: 18px; font-size: 13.5px; }
   .vet-card {
     display: flex; flex-direction: column; gap: 14px; align-items: flex-start;
     padding: 26px; border: 1px solid var(--rule); border-radius: var(--radius);

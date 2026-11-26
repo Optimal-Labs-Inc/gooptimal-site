@@ -11,18 +11,18 @@ import VetBadge from "../components/VetBadge.astro";
 // approximated. Entries are seeded with the credentials Ryan named, but each
 // one renders only once its `detail` stops being a {{TOKEN}} placeholder.
 //
-// This matters more here than anywhere else on the site. A clearance claim
-// without its current status, or an assessor credential without its issuing
-// body, is the kind of thing a contracting officer checks — and being wrong
+// This matters more here than anywhere else on the site. A credential without
+// its issuing body is the kind of thing a contracting officer checks, and being wrong
 // about it costs more than being silent about it.
 //
 // TODO: Ryan to confirm each `detail` below, then delete the ones that don't apply.
 // ---------------------------------------------------------------------------
 const service: { label: string; detail: string }[] = [
-  { label: "U.S. Air Force", detail: "Security Forces · service-disabled veteran" },
+  { label: "U.S. Air Force, 2005 to 2014", detail: "Security Forces · enlisted after 9/11" },
+  { label: "Deployments", detail: "Afghanistan, Iraq and across the Middle East" },
+  { label: "Service-disabled veteran", detail: "Founder of an SBA-certified SDVOSB" },
 ];
 const credentials: { label: string; detail: string }[] = [
-  { label: "Security clearance", detail: "TS/SCI" },
   { label: "CISSP · CCSP", detail: "ISC2" },
   { label: "Third-party assessment experience", detail: "Lead security assessor" },
 ];

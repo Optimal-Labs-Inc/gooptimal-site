@@ -4,7 +4,10 @@ import sitemap from "@astrojs/sitemap";
 
 // Static marketing site. `site` is the production origin — used for canonical
 // URLs, absolute OG/JSON-LD URLs, and the generated sitemap.
-/** Pages that are noindex while unfinished — kept out of the sitemap. */
+/**
+ * Pages that are noindex while unfinished, kept out of the sitemap.
+ * @type {string[]}
+ */
 const DRAFT_PAGES = [];
 
 /**
@@ -39,14 +42,18 @@ export default defineConfig({
   // Static build emits meta-refresh redirect pages so retired URLs don't 404.
   // /demo → the old "request access" flow, now the scoping-call form at /contact.
   // /industries/* → retired vertical pages, replaced by deployment-scenario use
-  //   cases — except SLED, which now has a real landing page again at /sled.
+  //   cases, except SLED, healthcare and financial services, which land on
+//   /public-sector.
+// /sled → folded into /public-sector, which covers state and local government,
+//   utilities, water, healthcare and financial services.
 // GCC High pages → retired when Optimal repositioned on governed AI for
 //   critical infrastructure; they land on the homepage.
   redirects: {
     "/demo": "/contact",
-    "/industries/healthcare": "/use-cases/regulated-cloud",
-    "/industries/financial-services": "/use-cases/regulated-cloud",
-    "/industries/sled": "/sled",
+    "/industries/healthcare": "/public-sector",
+    "/industries/financial-services": "/public-sector",
+    "/industries/sled": "/public-sector",
+    "/sled": "/public-sector",
     "/gcc-high": "/",
     "/do-i-need-gcc-high": "/",
     "/resources/gcc-high-cost-guide": "/",

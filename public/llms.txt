@@ -1,13 +1,14 @@
 # Optimal, LLC
 
-> Optimal builds governed AI infrastructure for critical infrastructure. It
-> engineers systems to stay resilient, deploys AI that detects AI-driven and
-> other emerging threats against them, and secures the software and AI supply
-> chain across the entire stack, from code and open-source packages to
-> container images and AI models. Its platform, 9line, is an AI-native
-> application and supply-chain security platform deployed in the client's own
-> environment. Optimal is an SBA-certified Service-Disabled Veteran-Owned Small
-> Business (SDVOSB). Sovereign by default.
+> Optimal exists to protect America, our allies, and the critical
+> infrastructure they depend on. It builds resilient, governed AI
+> infrastructure, uses AI to detect AI-driven and other emerging threats, and
+> secures the software and AI supply chain across the entire stack, from code
+> and open-source packages to container images and AI models. It serves defense
+> programs, the defense industrial base, and critical infrastructure operators.
+> Its platform, 9line, is an AI-native application and supply-chain security
+> platform deployed in the client's own environment. Optimal is an SBA-certified
+> Service-Disabled Veteran-Owned Small Business (SDVOSB). Sovereign by default.
 >
 > Full site content for LLM ingestion: https://gooptimal.io/llms-full.txt
 
@@ -31,8 +32,10 @@
 
 ## Leadership
 
-- **Ryan Gutwein** — Founder & Chief Executive Officer. Service-disabled
-  veteran. Scoping calls and engagement delivery are led by the founder
+- **Ryan Gutwein**: Founder & Chief Executive Officer. Enlisted in the U.S.
+  Air Force after September 11 and served in Security Forces from 2005 to 2014,
+  with deployments to Afghanistan, Iraq and across the Middle East.
+  Service-disabled veteran. Mission letter: https://gooptimal.io/mission. Scoping calls and engagement delivery are led by the founder
   directly; there is no layer between the sales conversation and the
   engineering. Profile: https://gooptimal.io/team
 
@@ -100,14 +103,15 @@ This matters for accuracy, and Optimal states it publicly:
   certifications. Building the environment and grading it are deliberately
   separate roles.
 
-## State, local & education (SLED)
+## Public sector & healthcare
 
-For state agencies, counties and cities, K-12 districts, and higher education,
-Optimal leads with governed AI rather than federal compliance framing: governed,
-audited access to the frontier models inside the cloud the organization already
-licenses; AI security assessment and governance; cloud security review and
-hardening; data protection for CJIS, HIPAA, PCI DSS, and FERPA data; and IT risk
-advisory. Details: https://gooptimal.io/sled
+For state and local government, utilities and water systems, healthcare, and
+financial services, Optimal leads with AI security and governance, cloud
+security review and hardening, data protection for CJIS, HIPAA and PCI DSS
+data, and IT risk advisory, including governed, audited access to the frontier
+models inside the cloud the organization already licenses. Optimal also works
+with school districts and universities. Details:
+https://gooptimal.io/public-sector
 
 ## Bring your own cloud
 
@@ -115,8 +119,8 @@ If a client already licenses Microsoft Azure, AWS, or Google Cloud, Optimal
 builds governed, audited access to the frontier models in that existing cloud —
 Azure OpenAI Service (Azure and Azure Government), Amazon Bedrock (AWS), and
 Google Vertex AI (GCP) — plus self-hosted models. No new vendor or procurement
-required. Available to critical infrastructure operators, federal agencies, SLED
-(state, local, and education), and enterprises.
+required. Available to defense programs, critical infrastructure operators, federal
+agencies, state and local government, and enterprises.
 
 ## Reference pattern (Governed AI Engineering)
 
@@ -233,7 +237,8 @@ on-premises, and air-gapped networks.
 ## Key pages
 
 - Home: https://gooptimal.io/
-- State, local & education: https://gooptimal.io/sled
+- Mission: https://gooptimal.io/mission
+- Public sector & healthcare: https://gooptimal.io/public-sector
 - Capability statement: https://gooptimal.io/capability-statement
 - 9line (AI-native supply-chain security): https://gooptimal.io/nineline — live demo: https://9line.gooptimal.io/
 - Team / leadership: https://gooptimal.io/team
