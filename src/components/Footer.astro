@@ -51,6 +51,7 @@ const cols = [
       { href: capabilityStatementHref, label: "Capability statement" },
       { href: "/contact", label: "Contact" },
       { href: "/nineline", label: "9line" },
+      { href: "https://quaestron.io/", label: "Quaestron ↗" },
       { href: "/trust/", label: "Trust center" },
     ],
   },
@@ -91,6 +92,7 @@ const govcon = [
     </div>
     <div class="bottom">
       <span class="muted">© {year} Optimal, LLC. Sovereign by default.</span>
+      <span class="muted"><a href="https://quaestron.io/" class="q-link">Quaestron</a>, defense tech market intelligence, is built by Optimal Labs, Inc.</span>
       <span class="muted">SDVOSB · SBA-certified Veteran-Owned · Zero Trust · NIST AI RMF · OWASP LLM Top 10</span>
     </div>
   </div>
@@ -118,6 +120,8 @@ const govcon = [
     display: inline-block; margin-right: 8px; font-size: 11px;
     text-transform: uppercase; letter-spacing: 0.14em; color: var(--text-faint);
   }
+  .q-link { color: var(--text-dim); text-decoration: underline; text-underline-offset: 3px; transition: color .2s ease; }
+  .q-link:hover { color: var(--sunset); }
   .bottom { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; margin-top: 22px; font-size: 13px; }
   @media (min-width: 820px) { .top { grid-template-columns: 1.6fr 1fr 1fr 1fr 1fr; gap: 40px; } }
 </style>
