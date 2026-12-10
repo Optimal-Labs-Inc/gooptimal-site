@@ -1,0 +1,141 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
+import GatewayCanvas from "../../components/GatewayCanvas.astro";
+
+// Two one-page executive advisories for outreach. Ungated on purpose: these
+// go to people we are already contacting, so the PDF is a direct download.
+// Short link: /2027 redirects here (see astro.config.mjs).
+
+const CALENDLY = "https://calendly.com/ryan-gooptimal/30min";
+const AS_OF = "2026-12-10";
+
+const briefs = [
+  {
+    title: "Government edition",
+    tag: "Federal, agency, state",
+    blurb:
+      "For CFOs, CISOs, counsel and executives planning 2027 AI and cyber investments.",
+    pdf: "/briefs/optimal-2027-brief-government.pdf",
+    thumb: "/briefs/optimal-2027-brief-government.png",
+  },
+  {
+    title: "Startup and SMB edition",
+    tag: "Selling AI into government",
+    blurb:
+      "For founders, CEOs and CFOs selling AI into government and regulated markets.",
+    pdf: "/briefs/optimal-2027-brief-startup.pdf",
+    thumb: "/briefs/optimal-2027-brief-startup.png",
+  },
+];
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: "Sovereign AI: Prepare for 2027",
+  url: new URL("/briefs/2027/", Astro.site).href,
+  datePublished: AS_OF,
+  publisher: { "@type": "Organization", name: "Optimal", url: "https://gooptimal.io" },
+  hasPart: briefs.map((b) => ({
+    "@type": "DigitalDocument",
+    name: `Sovereign AI: Prepare for 2027 (${b.title})`,
+    encodingFormat: "application/pdf",
+    url: new URL(b.pdf, Astro.site).href,
+  })),
+};
+---
+
+<Layout
+  title="Sovereign AI: Prepare for 2027 | Executive advisories | Optimal"
+  description="Two one-page Optimal executive advisories on 2027 AI and cyber funding and rules: a government edition for federal, agency and state leaders, and a startup and SMB edition. Free PDF downloads."
+  image="/briefs/optimal-2027-briefs-og.jpg"
+  keywords="sovereign AI, 2027 AI funding, FY2027 budget, NDAA Section 1513, DFARS AI, AI security, AI governance, executive advisory, state AI law"
+  breadcrumbs={[{ name: "Home", href: "/" }]}
+  jsonLd={[schema]}
+>
+  <Header />
+
+  <section class="section relative">
+    <div class="glow"></div>
+    <GatewayCanvas variant="ambient" align="center" density={0.55} />
+    <div class="container z">
+      <div class="intro">
+        <span class="eyebrow">Executive advisories</span>
+        <h1 class="h2">Sovereign AI: Prepare for 2027</h1>
+        <p class="lead">
+          Optimal executive advisories on 2027 AI and cyber funding and the rules that come with it.
+        </p>
+      </div>
+
+      <div class="briefs">
+        {briefs.map((b) => (
+          <article class="card brief">
+            <a class="thumb" href={b.pdf} target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+              <img src={b.thumb} alt="" width="640" height="829" loading="eager" />
+            </a>
+            <div class="body">
+              <span class="tag">{b.tag}</span>
+              <h2 class="brief-h">{b.title}</h2>
+              <p class="muted">{b.blurb}</p>
+              <a class="btn btn-primary" href={b.pdf} download>Download PDF</a>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div class="foot">
+        <a class="btn btn-ghost" href={CALENDLY} target="_blank" rel="noopener">Book a call →</a>
+        <p class="muted note">
+          Figures current as of December 10, 2026. Budget and stopgap figures are proposals, not enacted funding.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <Footer />
+</Layout>
+
+<style>
+  .intro { max-width: 720px; }
+  .intro .h2 { margin-top: 10px; }
+  .intro .lead { margin-top: 16px; }
+
+  .briefs {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    margin-top: 44px;
+  }
+  @media (min-width: 820px) { .briefs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+  .brief { display: flex; flex-direction: column; padding: 0; overflow: hidden; }
+  .thumb {
+    display: block;
+    aspect-ratio: 640 / 480;
+    overflow: hidden;
+    border-bottom: 1px solid var(--rule);
+    background: var(--surface-2);
+  }
+  .thumb img { display: block; width: 100%; height: auto; }
+  .body { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 22px 22px 26px; flex: 1; }
+  .tag {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--sunset);
+  }
+  .brief-h { font-size: 1.4rem; }
+  .body .btn { margin-top: auto; }
+  .body .muted { margin-bottom: 8px; }
+
+  .foot {
+    margin-top: 36px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 24px;
+  }
+  .note { font-size: 13px; max-width: 60ch; }
+</style>

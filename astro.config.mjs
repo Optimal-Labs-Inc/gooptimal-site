@@ -57,5 +57,7 @@ export default defineConfig({
     "/gcc-high": "/",
     "/do-i-need-gcc-high": "/",
     "/resources/gcc-high-cost-guide": "/",
+    // Short link for outreach: the 2027 executive advisories.
+    "/2027": "/briefs/2027/",
   },
 });
