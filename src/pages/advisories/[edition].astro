@@ -1,0 +1,191 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
+import {
+  ADVISORIES,
+  ADVISORY_TITLE,
+  ADVISORY_DATE,
+  ADVISORY_DATE_LABEL,
+  type Advisory,
+} from "../../data/advisories.ts";
+
+// One landing page per edition, so outreach can link straight to the one that
+// fits the reader: /advisories/government or /advisories/startups.
+export function getStaticPaths() {
+  return ADVISORIES.map((a) => ({ params: { edition: a.slug }, props: { a } }));
+}
+
+const { a } = Astro.props as { a: Advisory };
+const other = ADVISORIES.find((x) => x.slug !== a.slug);
+const pdfUrl = new URL(a.pdf, Astro.site).href;
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "Report",
+  name: `${ADVISORY_TITLE} (${a.edition})`,
+  description: a.summary,
+  datePublished: ADVISORY_DATE,
+  url: new URL(`/advisories/${a.slug}`, Astro.site).href,
+  encoding: { "@type": "MediaObject", contentUrl: pdfUrl, encodingFormat: "application/pdf" },
+  author: { "@type": "Organization", name: "Optimal", url: "https://gooptimal.io" },
+  publisher: { "@type": "Organization", name: "Optimal", url: "https://gooptimal.io" },
+};
+---
+
+<Layout
+  title={`${ADVISORY_TITLE} | ${a.edition} | Optimal`}
+  description={`${a.summary} A one-page executive advisory from Optimal.`}
+  image={a.og}
+  type="article"
+  publishedTime={ADVISORY_DATE}
+  keywords="sovereign AI, AI security, FY2027 budget, NDAA Section 1513, DFARS AI, AI governance, False Claims Act cyber, Colorado AI Act, EU AI Act, AI red teaming, governed AI, executive advisory"
+  breadcrumbs={[{ name: "Home", href: "/" }, { name: "Advisories", href: "/advisories" }]}
+  jsonLd={[schema]}
+>
+  <Header />
+
+  <section class="section relative">
+    <div class="glow"></div>
+    <div class="container z adv">
+      <div class="adv-main">
+        <span class="eyebrow">Executive advisory · {a.edition}</span>
+        <h1 class="h2">{ADVISORY_TITLE}</h1>
+        <p class="aud">{a.audience}</p>
+        <p class="date muted"><time datetime={ADVISORY_DATE}>{ADVISORY_DATE_LABEL}</time> · One page · PDF</p>
+
+        <div class="cta-row">
+          <a class="btn btn-primary" href={a.pdf} download>Download the PDF</a>
+          <a class="btn btn-ghost" href={a.pdf} target="_blank" rel="noopener">Open in browser</a>
+        </div>
+
+        <p class="lead summary">{a.summary}</p>
+
+        <div class="stats">
+          {a.stats.map((s) => (
+            <div class={`stat ${s.kind}`}>
+              <span class="v">{s.value}</span>
+              <span class="l">{s.label}</span>
+            </div>
+          ))}
+        </div>
+        <p class="stat-key muted"><span class="dot money"></span>Where the money is going <span class="dot risk"></span>What getting it wrong costs</p>
+
+        <h2 class="sub-h">What this may mean for you</h2>
+        <p class="body">{a.meaning}</p>
+
+        <h2 class="sub-h">Recommended actions</h2>
+        <ul class="actions">
+          {a.actions.map((x) => <li>{x}</li>)}
+        </ul>
+
+        <p class="sources muted">Sources: {a.sources} General information, not legal advice.</p>
+      </div>
+
+      <aside class="adv-side">
+        <a class="preview" href={a.pdf} target="_blank" rel="noopener" aria-label={`Open the ${a.edition} PDF`}>
+          <img src={a.preview} alt={`First page of ${ADVISORY_TITLE}, ${a.edition}`} width="720" height="932" loading="eager" />
+        </a>
+        {other && (
+          <p class="other muted">
+            Looking for the other version? <a href={`/advisories/${other.slug}`}>{other.edition} →</a>
+          </p>
+        )}
+      </aside>
+    </div>
+  </section>
+
+  <section class="section close">
+    <div class="container z close-in">
+      <h2 class="h2">Planning 2027 AI and cyber spend?</h2>
+      <p class="lead">
+        We build governed AI infrastructure, run AI red teaming and ship 9line, deployed
+        inside your boundary. Thirty minutes is enough to see whether we fit.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="/contact">Book a call →</a>
+        <a class="btn btn-ghost" href="/nineline">See 9line</a>
+      </div>
+    </div>
+  </section>
+
+  <Footer />
+</Layout>
+
+<style>
+  .adv {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+    padding-top: 24px;
+  }
+  @media (min-width: 960px) {
+    .adv { grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.9fr); gap: 56px; }
+    .adv-side { position: sticky; top: 96px; align-self: start; }
+  }
+  .adv-main h1 { margin-top: 10px; }
+  .aud { color: var(--text); font-size: clamp(16px, 1.8vw, 18px); margin-top: 12px; max-width: 58ch; }
+  .date { margin-top: 8px; font-size: 14px; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+  .summary { margin-top: 28px; }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 28px;
+  }
+  @media (min-width: 640px) { .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .stat {
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+    padding: 16px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    background: rgba(255, 255, 255, 0.02);
+  }
+  .stat.money { border-top: 2px solid var(--sunset); }
+  .stat.risk { border-top: 2px solid var(--rule-strong); }
+  .stat .v { font-size: clamp(1.6rem, 3vw, 2rem); font-weight: 700; line-height: 1; }
+  .stat.money .v { color: var(--sunset); }
+  .stat .l { color: var(--text-dim); font-size: 13.5px; line-height: 1.4; }
+  .stat-key { font-size: 13px; margin-top: 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+  .dot { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: -4px; }
+  .dot.money { background: var(--sunset); }
+  .dot.risk { background: var(--rule-strong); }
+
+  .sub-h { font-size: 1.25rem; margin-top: 40px; }
+  .body { color: var(--text-dim); margin-top: 10px; max-width: 64ch; }
+  .actions { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 10px; max-width: 64ch; }
+  .actions li { position: relative; padding-left: 22px; color: var(--text-dim); }
+  .actions li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.55em;
+    width: 9px;
+    height: 9px;
+    border-radius: 2px;
+    background: var(--ember);
+  }
+  .sources { font-size: 12.5px; margin-top: 32px; max-width: 70ch; line-height: 1.5; }
+
+  .preview {
+    display: block;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--rule-strong);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    transition: transform 0.2s ease;
+  }
+  .preview:hover { transform: translateY(-2px); }
+  .preview img { display: block; width: 100%; height: auto; }
+  .other { margin-top: 16px; font-size: 14px; }
+  .other a { color: var(--sunset); }
+
+  .close { border-top: 1px solid var(--rule); }
+  .close-in { text-align: center; }
+  .close-in .lead { margin: 14px auto 0; }
+  .close-in .cta-row { justify-content: center; margin-top: 26px; }
+</style>
