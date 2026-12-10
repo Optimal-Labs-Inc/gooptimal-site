@@ -225,10 +225,6 @@ const faqSchema = {
           <span class="proof-k">Published whitepaper</span>
           <span class="proof-v muted">Securing Agentic AI: threat model to control crosswalk</span>
         </a>
-        <a class="proof" href="/advisories">
-          <span class="proof-k">2027 executive advisory</span>
-          <span class="proof-v muted">Sovereign AI: Prepare for 2027. Government and startup editions</span>
-        </a>
         <a class="proof" href="/blog">
           <span class="proof-k">Field notes</span>
           <span class="proof-v muted">How we think about governed AI, supply chains, and agents</span>
@@ -465,8 +461,7 @@ const faqSchema = {
   .proof-k { font-size: 14px; font-weight: 600; color: var(--text); }
   .proof:hover .proof-k { color: var(--sunset); }
   .proof-v { font-size: 12.5px; }
-  @media (min-width: 820px) { .proof-row { grid-template-columns: 1fr 1fr; gap: 24px 32px; } }
-  @media (min-width: 1100px) { .proof-row { grid-template-columns: repeat(4, 1fr); } }
+  @media (min-width: 820px) { .proof-row { grid-template-columns: 1fr 1fr 1fr; gap: 32px; } }
 
   /* Shared editorial section-index kicker */
   .ix {

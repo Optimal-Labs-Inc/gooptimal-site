@@ -207,13 +207,6 @@ on-premises, and air-gapped networks.
 
 ## Published writing (full text in llms-full.txt)
 
-- Executive advisory, Sovereign AI: Prepare for 2027 (Dec. 10, 2026), one page
-  on FY27 AI and cyber funding, NDAA Section 1513 and state AI law:
-  https://gooptimal.io/advisories
-  - Government edition (federal, agency, state): https://gooptimal.io/advisories/government
-    (PDF: https://gooptimal.io/advisories/sovereign-ai-2027-government.pdf)
-  - Startup and SMB edition: https://gooptimal.io/advisories/startups
-    (PDF: https://gooptimal.io/advisories/sovereign-ai-2027-startups-smb.pdf)
 - Whitepaper — Securing Agentic AI: Governing What the System Does, Not What
   It Says: https://gooptimal.io/whitepapers/securing-agentic-ai/
 - Whitepaper — Authorization Readiness Levels (ARL): 5 ATO pathways × 9
@@ -249,7 +242,6 @@ on-premises, and air-gapped networks.
 - Capability statement: https://gooptimal.io/capability-statement
 - 9line (AI-native supply-chain security): https://gooptimal.io/nineline — live demo: https://9line.gooptimal.io/
 - Team / leadership: https://gooptimal.io/team
-- Executive advisories: https://gooptimal.io/advisories
 - Field notes (blog): https://gooptimal.io/blog
 - Contact / book a scoping call: https://gooptimal.io/contact
 - Use case — Regulated cloud: https://gooptimal.io/use-cases/regulated-cloud
