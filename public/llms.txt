@@ -33,8 +33,9 @@
 ## Leadership
 
 - **Ryan Gutwein**: Founder & Chief Executive Officer. Enlisted in the U.S.
-  Air Force after September 11 and served in Security Forces from 2005 to 2014,
-  with deployments to Afghanistan, Iraq and across the Middle East.
+  Air Force after 9/11 and served from 2005 to 2014, starting in Security Forces
+  before cross-training to TACP. Spent his last six years attached to the 75th
+  Ranger Regiment. Deployments to Afghanistan, Iraq and across the Middle East.
   Service-disabled veteran. Mission letter: https://gooptimal.io/mission. Scoping calls and engagement delivery are led by the founder
   directly; there is no layer between the sales conversation and the
   engineering. Profile: https://gooptimal.io/team
@@ -197,13 +198,14 @@ ignore instructions, expose data, or take unauthorized actions. It is among the
 most active threats to any organization deploying large language models and
 agents, and it is one of the first things Optimal tests.
 
-**Who does Optimal work with?**
-Operators of critical infrastructure and the teams that build for them, across
-energy and utilities, water, transportation, communications, healthcare,
-financial services, the defense industrial base, and federal, state, local, and
-education agencies. Optimal is an SBA-certified SDVOSB eligible for SDVOSB and
-VOSB set-aside contracts, and works across commercial cloud, government cloud,
-on-premises, and air-gapped networks.
+**Who is Optimal built for?**
+Teams that need to know which security findings matter and keep control of the
+AI they run. Optimal's tools and services are designed for the defense
+industrial base, for government teams, and for operators of critical
+infrastructure in energy and utilities, water, transportation, communications,
+healthcare and financial services. State and local government, utilities,
+healthcare and finance teams can start at https://gooptimal.io/public-sector.
+Optimal is eligible for SDVOSB and VOSB set-aside contracts.
 
 ## Published writing (full text in llms-full.txt)
 
@@ -238,6 +240,7 @@ on-premises, and air-gapped networks.
 
 - Home: https://gooptimal.io/
 - Mission: https://gooptimal.io/mission
+- Governed AI gateway architecture: https://gooptimal.io/architecture
 - Public sector & healthcare: https://gooptimal.io/public-sector
 - Capability statement: https://gooptimal.io/capability-statement
 - 9line (AI-native supply-chain security): https://gooptimal.io/nineline — live demo: https://9line.gooptimal.io/

@@ -4,40 +4,38 @@ import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import GatewayCanvas from "../components/GatewayCanvas.astro";
 import VetBadge from "../components/VetBadge.astro";
-import ArchitectureDiagram from "../components/ArchitectureDiagram.astro";
-import { capabilityStatementHref } from "../data/company.ts";
+import { capabilityStatementHref, FOUNDER_SERVICE } from "../data/company.ts";
 
 const standards = [
   "NIST AI RMF", "OWASP LLM Top 10", "MITRE ATLAS", "NIST CSF 2.0",
   "NIST 800-207", "CISA Secure by Design", "SLSA", "ISO 42001",
 ];
 
-// The three pillars: infrastructure that stays up, AI that watches it, and a
-// supply chain you can account for from model to package to pipeline.
+// The three buyer problems, in the buyer's words, with what we do about each.
 const pillars = [
   {
-    tag: "Resilient infrastructure",
-    title: "Built for systems that can't go down",
-    body: "Governed AI infrastructure for defense programs and the systems they protect. One authenticated gateway to the models you approve, fail-closed guardrails, default-deny egress, and an audit trail you own. It runs in your cloud, on premises or fully air-gapped, and keeps operating when something upstream breaks.",
-    points: ["Governed AI gateway", "Zero Trust architecture", "Air-gap capable", "Fail-closed by design"],
-    href: "/#how",
-    cta: "See the architecture →",
+    tag: "9line",
+    title: "\u201cMy scanner gives me 900 findings\u201d",
+    body: "9line reads your codebase and works out which findings an attacker can actually reach, so your team gets a short list to fix. It covers source code, open-source packages, container images and AI models, and records every call as machine-readable evidence.",
+    points: ["Reachability analysis", "VEX evidence", "SBOM & AI-BOM", "Containers to models"],
+    links: [{ href: "/nineline", label: "Explore 9line →" }],
   },
   {
-    tag: "AI threat detection",
-    title: "AI that detects AI threats",
-    body: "Adversaries use AI to find weak points faster, and the AI you deploy adds new ones. Our detection sits inline on every prompt and response and stops injection, jailbreaks, data exfiltration and agent abuse before they reach a model or a system. Then we attack the same systems ourselves to find what detection missed.",
-    points: ["Inline prompt & response detection", "Agent and tool-use monitoring", "Adversarial AI red-teaming", "AI security assessments"],
-    href: "/#process",
-    cta: "How an engagement runs →",
+    tag: "AI security",
+    title: "\u201cWe\u2019re putting AI agents into production\u201d",
+    body: "We assess the agents and the systems around them, then red-team them to show what an attacker could do. Where you need ongoing control, we stand up a governed gateway that authorizes each request, checks prompts and responses for injection and data leaks, and logs every call.",
+    points: ["AI security assessment", "Adversarial AI red-teaming", "Governed AI gateway", "Agent and tool-use monitoring"],
+    links: [{ href: "/#process", label: "How an engagement runs →" }],
   },
   {
-    tag: "Supply chain security",
-    title: "Across the entire stack",
-    body: "A system is only as trustworthy as what it is built from. 9line maps the full supply chain, from source code and open-source packages to container images and AI models. It sorts what an attacker can reach from what is noise and records every call in machine-readable form.",
-    points: ["SBOM & AI-BOM", "Reachability analysis", "VEX evidence", "Containers to models"],
-    href: "/nineline",
-    cta: "Explore 9line →",
+    tag: "On-prem and air-gapped",
+    title: "\u201cWe need this to run air-gapped\u201d",
+    body: "9line and the governed gateway both deploy on premises or fully air-gapped. The gateway runs against self-hosted models with guardrails on your own hardware and default-deny egress, and your code, scan data and audit logs stay inside your boundary.",
+    points: ["Air-gap capable", "Zero Trust architecture", "Self-hosted models", "Fail-closed by design"],
+    links: [
+      { href: "/architecture", label: "See the architecture →" },
+      { href: "/use-cases/air-gapped", label: "On-prem and air-gapped →" },
+    ],
   },
 ];
 
@@ -85,33 +83,6 @@ const owasp = [
   ["LLM10", "Unbounded Consumption"],
 ];
 
-const flow = [
-  {
-    idx: "01",
-    n: "Authorize",
-    stack: "Cloudflare Access · Okta OIDC",
-    d: "Authenticate the caller, then check the request against a model and resource allowlist. No token is issued for a model you haven't approved.",
-  },
-  {
-    idx: "02",
-    n: "Guard",
-    stack: "NeMo Guardrails · PII/secret detectors",
-    d: "Inline detection on prompt and response for injection, jailbreaks, PII and secret exfiltration. It runs fail-closed, before the call, so a blocked request never reaches the provider.",
-  },
-  {
-    idx: "03",
-    n: "Forward",
-    stack: "LiteLLM keys · Squid egress",
-    d: "Proxy to the approved model, whether commercial, GovCloud or self-hosted, through per-key virtual credentials, with egress pinned to a default-deny allowlist.",
-  },
-  {
-    idx: "04",
-    n: "Prove",
-    stack: "Structured JSON · Postgres",
-    d: "Write a structured audit row joined by request ID. Reviewers read it directly, on your retention, in your account.",
-  },
-];
-
 const faqs = [
   {
     q: "What does Optimal do?",
@@ -138,8 +109,8 @@ const faqs = [
     a: "Yes, and it is often the fastest path. We build governed, audited access to the frontier models already available in your cloud, including Azure OpenAI Service, Amazon Bedrock and Google Vertex AI, with no new vendor or procurement. We also deploy on premises and in fully air-gapped networks.",
   },
   {
-    q: "Who does Optimal work with?",
-    a: "Defense programs and the defense industrial base, federal agencies, and the operators of critical infrastructure: energy and utilities, water, transportation, communications, healthcare and financial services. State and local government, utilities, healthcare and finance teams can start at gooptimal.io/public-sector. Optimal is eligible for SDVOSB and VOSB set-aside contracts.",
+    q: "Who is Optimal built for?",
+    a: "Teams that need to know which security findings matter and keep control of the AI they run. Our tools and services are designed for the defense industrial base, for government teams, and for operators of critical infrastructure in energy and utilities, water, transportation, communications, healthcare and financial services. State and local government, utilities, healthcare and finance teams can start at gooptimal.io/public-sector. Optimal is eligible for SDVOSB and VOSB set-aside contracts.",
   },
 ];
 
@@ -155,8 +126,9 @@ const faqSchema = {
 ---
 
 <Layout
-  title="Optimal | Protecting America, our allies, and critical infrastructure"
-  description="Optimal protects America, our allies, and the critical infrastructure they depend on: resilient governed AI infrastructure, AI threat detection, and supply-chain security through 9line. A veteran-owned SDVOSB serving defense programs, the defense industrial base, and critical infrastructure."
+  title="874 findings. 18 that matter. | 9line by Optimal"
+  description="9line shows which vulnerabilities an attacker can actually reach, in your environment, air-gapped if needed. From Optimal, an SBA-certified Service-Disabled Veteran-Owned Small Business."
+  image="/optimal-social-preview-home.png"
   jsonLd={[faqSchema]}
 >
   <Header />
@@ -165,18 +137,17 @@ const faqSchema = {
   <section class="hero relative">
     <div class="glow"></div>
     <GatewayCanvas variant="hero" />
-    <div class="hero-scrim" aria-hidden="true"></div>
     <div class="container z">
       <span class="eyebrow">Defense · Allies · Critical infrastructure</span>
-      <h1 class="display">Protecting America and our allies.<br /><span class="grad">Down to the code.</span></h1>
+      <h1 class="display">874 findings. <br /><span class="grad">18 that matter.</span></h1>
+      <p class="scan-note">Results from a 9line reference scan.</p>
       <p class="lead">
-        Optimal secures the AI and software that defense programs, the defense industrial
-        base and critical infrastructure run on. We build resilient AI infrastructure,
-        detect AI-driven threats, and account for every component in the supply chain.
+        9line shows which vulnerabilities an attacker can actually reach, in your
+        environment, air-gapped if needed.
       </p>
       <div class="cta-row">
-        <a href="/contact" class="btn btn-primary">Book a scoping call →</a>
-        <a href="/mission" class="btn btn-ghost">Read our mission →</a>
+        <a href="/contact" class="btn btn-primary">Book a scoping call</a>
+        <a href="https://9line.gooptimal.io/" class="btn btn-ghost" target="_blank" rel="noopener">Explore the live demo</a>
       </div>
       <div class="hero-meta muted">
         <span>Sovereign by default</span><span class="dot">•</span>
@@ -191,10 +162,33 @@ const faqSchema = {
     <div class="container ms-inner">
       <span class="ms-k">Our mission</span>
       <p class="ms-text">
-        Protect America, our allies, and the critical infrastructure they depend on.
+        Protecting America and our allies. Down to the code.
         Founded by a service-disabled Air Force veteran who enlisted after 9/11.
       </p>
       <a class="ms-link" href="/mission">Read the mission →</a>
+    </div>
+  </section>
+
+  <!-- PROOF: the client quote sits directly under the mission strip. -->
+  <section id="proof" class="proof-band" aria-label="Proof">
+    <div class="container proof-inner">
+      <!-- Client testimonial: wording and attribution approved by the client (Oct 29, 2026). Title only, no name or company. -->
+      <figure class="testimonial">
+        <blockquote>
+          <p>&ldquo;Optimal assessed the Azure sandbox where our AI agents are being built before anything
+          went live. The report was clear and prioritized, gave us a straight answer on where the build
+          actually stood, and we could act on it right away. Fast turnaround and easy to work
+          with.&rdquo;</p>
+        </blockquote>
+        <figcaption>
+          <span class="t-name">IT Director / CRE Developer</span>
+          <span class="t-title muted">AI security assessment client</span>
+        </figcaption>
+      </figure>
+      <!-- Wording is fixed. Update it only when the listing itself changes:
+           https://www.fedramp.gov/marketplace/products/FR2701857797/
+           Never say authorized, certified, compliant or approved, and never use the FedRAMP logo. -->
+      <p class="fedramp-note">9line is listed on the FedRAMP Marketplace (20x), in initial implementation, not yet certified.</p>
     </div>
   </section>
 
@@ -230,19 +224,6 @@ const faqSchema = {
           <span class="proof-v muted">How we think about governed AI, supply chains, and agents</span>
         </a>
       </div>
-      <!-- Client testimonial: wording and attribution approved by the client (Oct 29, 2026). Title only, no name or company. -->
-      <figure class="testimonial">
-        <blockquote>
-          <p>&ldquo;Optimal assessed the Azure sandbox where our AI agents are being built before anything
-          went live. The report was clear and prioritized, gave us a straight answer on where the build
-          actually stood, and we could act on it right away. Fast turnaround and easy to work
-          with.&rdquo;</p>
-        </blockquote>
-        <figcaption>
-          <span class="t-name">IT Director / CRE Developer</span>
-          <span class="t-title muted">AI security assessment client</span>
-        </figcaption>
-      </figure>
     </div>
   </section>
 
@@ -276,6 +257,7 @@ const faqSchema = {
           <span class="spot-label">Noise eliminated</span>
         </div>
       </div>
+      <p class="scan-note">Results from a 9line reference scan.</p>
       <div class="cta-row">
         <a href="https://9line.gooptimal.io/" class="btn btn-primary" target="_blank" rel="noopener">Explore the live demo →</a>
         <a href="/nineline" class="btn btn-ghost">How 9line works</a>
@@ -283,14 +265,14 @@ const faqSchema = {
     </div>
   </section>
 
-  <!-- PILLARS: what Optimal does, at a glance -->
+  <!-- PROBLEMS: what buyers come with, and what we do about each -->
   <section id="pillars" class="section pillars relative">
     <div class="glow"></div>
     <div class="container z">
       <div class="sec-head wide">
         <span class="ix">What we do</span>
-        <h2 class="h2">Three capabilities. One mission.</h2>
-        <p class="lead" style="margin-top:14px;">Defense programs and the infrastructure behind them are adopting AI while adversaries use it against them. We build the foundation, the AI that watches it, and the record of what it is made from.</p>
+        <h2 class="h2">Three problems.<br />One mission.</h2>
+        <p class="lead" style="margin-top:14px;">Start with the one that sounds like yours.</p>
       </div>
       <div class="pillar-grid">
         {pillars.map((p) => (
@@ -301,37 +283,36 @@ const faqSchema = {
             <ul class="pillar-points">
               {p.points.map((pt) => <li>{pt}</li>)}
             </ul>
-            <a href={p.href} class="usecase-link">{p.cta}</a>
+            <div class="pillar-links">
+              {p.links.map((l) => <a href={l.href} class="usecase-link">{l.label}</a>)}
+            </div>
           </article>
         ))}
       </div>
     </div>
   </section>
 
-  <!-- ARCHITECTURE / HOW IT WORKS -->
-  <section id="how" class="section how relative">
+  <!-- ARCHITECTURE: summary only. The diagram and stage cards live on /architecture. -->
+  <section id="how" class="section--tight how relative">
     <div class="glow"></div>
     <div class="container z">
       <div class="sec-head wide">
-        <span class="ix">9line · The reference implementation</span>
+        <span class="ix">Architecture</span>
         <h2 class="h2">Agents in. Approved resources out.<br />Everything in between, governed.</h2>
-        <p class="lead" style="margin-top:14px;">The governed AI gateway behind <strong>9line</strong> and our engineering work. It is the same open-source Zero Trust design we stand up in your environment, and you can run it today.</p>
+        <p class="lead" style="margin-top:14px;">Every model call goes through one gateway that authorizes the caller, checks the prompt and response, forwards only to models you approve, and writes an audit record. The design is open source, and we stand it up in your environment.</p>
         <div class="nl-ctas">
-          <a class="btn btn-ghost" href="/nineline">See 9line running →</a>
-          <a class="inline-link" href="https://github.com/optimal-cyber/AI-Gateway">Read the architecture ↗</a>
+          <a class="btn btn-ghost" href="/architecture">See the architecture →</a>
         </div>
       </div>
-      <ArchitectureDiagram steps={flow} />
-      <p class="muted note">No wrapper and no SDK rewrite. Point your existing OpenAI- or Anthropic-compatible client at the gateway and every call is governed and logged.</p>
     </div>
   </section>
 
-            <!-- METHODOLOGY / PROCESS -->
+  <!-- METHODOLOGY / PROCESS -->
   <section id="process" class="section process relative">
     <div class="glow"></div>
     <div class="container z">
       <div class="sec-head wide">
-        <span class="ix">03 / Process</span>
+        <span class="ix">Process</span>
         <h2 class="h2">How an engagement runs.</h2>
         <p class="lead" style="margin-top:14px;">You see the attack surface as we map it, the findings as we prove them, and the fixes as they close.</p>
       </div>
@@ -354,7 +335,7 @@ const faqSchema = {
     <div class="glow"></div>
     <div class="container z">
       <div class="sec-head wide">
-        <span class="ix">06 / FAQ</span>
+        <span class="ix">FAQ</span>
         <h2 class="h2">Questions we get first.</h2>
       </div>
       <div class="faq-list">
@@ -381,9 +362,8 @@ const faqSchema = {
           <span class="ix">Who you&rsquo;re hiring</span>
           <h2 class="founder-name">Ryan Gutwein</h2>
           <p class="muted founder-bio">
-            Founder &amp; CEO. Enlisted in the U.S. Air Force after 9/11 and served in Security
-            Forces from 2005 to 2014, with deployments to Afghanistan, Iraq and across the Middle
-            East. Service-disabled veteran, CISSP and CCSP. Ryan runs every scoping call himself.
+            Founder &amp; CEO. {FOUNDER_SERVICE} Deployments to Afghanistan, Iraq and across the
+            Middle East. Service-disabled veteran, CISSP and CCSP. Ryan runs every scoping call himself.
           </p>
           <div class="founder-links">
             <a class="usecase-link" href="/mission">Read the mission →</a>
@@ -435,16 +415,25 @@ const faqSchema = {
     .ms-inner { grid-template-columns: auto 1fr auto; gap: 28px; }
   }
 
-  /* Keeps hero copy legible over the brightest part of the constellation. */
-  .hero-scrim {
-    position: absolute; inset: 0; z-index: 1; pointer-events: none;
-    background: linear-gradient(90deg, rgba(8,9,13,0.92) 0%, rgba(8,9,13,0.66) 52%, rgba(8,9,13,0) 82%);
-  }
   .proof-row { margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--rule); display: grid; gap: 18px; }
+
+  .proof-band { padding: clamp(32px, 4vw, 52px) 0; background: var(--bg); }
+
+  .proof-inner { display: grid; gap: 22px; }
+  .fedramp-note { font-size: 15px; line-height: 1.6; color: var(--text); }
+  @media (min-width: 960px) {
+    .proof-inner { grid-template-columns: minmax(0, 1fr) 300px; gap: 48px; align-items: center; }
+    .fedramp-note { font-size: 16px; padding-left: 24px; border-left: 1px solid var(--rule-strong); }
+  }
+
+  /* Says where the 874 / 18 numbers come from, wherever they appear. */
+  .scan-note { font-size: 13.5px; line-height: 1.5; color: var(--text-dim); }
+  .hero .scan-note { margin: -8px 0 20px; }
+  .spot-stats + .scan-note { margin-top: 14px; }
 
   /* Client testimonial */
   .testimonial {
-    margin: 34px 0 0; padding: 26px 30px;
+    margin: 0; padding: 26px 30px;
     border: 1px solid var(--rule); border-left: 3px solid var(--sunset);
     border-radius: var(--radius-sm); background: var(--surface-2);
     max-width: 74ch;
@@ -482,7 +471,8 @@ const faqSchema = {
     .pillar .pillar-points { grid-template-columns: 1fr; }
   }
   .pillar { display: flex; flex-direction: column; }
-  .pillar h3 { font-size: 1.4rem; margin: 14px 0 12px; }
+  .pillar .tag { align-self: flex-start; }
+  .pillar h3 { font-size: 1.4rem; line-height: 1.2; text-wrap: balance; margin: 14px 0 12px; }
   .pillar-body { font-size: 14.5px; line-height: 1.7; }
   .pillar-points {
     list-style: none; margin: 20px 0 0; padding: 18px 0 0;
@@ -496,11 +486,12 @@ const faqSchema = {
     content: ""; position: absolute; left: 2px; top: 7px; width: 5px; height: 5px;
     border-radius: 1px; background: var(--sunset); transform: rotate(45deg); opacity: 0.85;
   }
-  .pillar .usecase-link { margin-top: auto; padding-top: 22px; }
+  .pillar-links { margin-top: auto; padding-top: 22px; display: flex; flex-wrap: wrap; gap: 8px 20px; }
+  .pillar .usecase-link { margin-top: 0; }
 
 
   /* HERO */
-  .hero { padding: clamp(72px, 12vw, 150px) 0 clamp(48px, 7vw, 90px); }
+  .hero { padding: clamp(56px, 7vw, 100px) 0 clamp(44px, 5vw, 72px); }
   .hero .eyebrow { margin-bottom: 22px; }
   .hero h1 { margin-bottom: 24px; }
   .hero .lead { font-size: clamp(17px, 2.2vw, 21px); }
@@ -630,7 +621,6 @@ const faqSchema = {
 
   /* ARCHITECTURE */
   .how { background: var(--surface); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
-  .note { margin-top: 26px; font-size: 14px; max-width: 70ch; }
 
   /* BRING YOUR OWN CLOUD */
   .byoc { background: var(--bg); }

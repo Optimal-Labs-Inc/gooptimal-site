@@ -33,6 +33,14 @@ export const capabilityStatementHref = pending(CAPABILITY_STATEMENT_URL)
 // and shows an honest "available on request" line while it is empty.
 export const PAST_PERFORMANCE: { title: string; detail: string }[] = [];
 
+/**
+ * Founder service history, worded and approved by Ryan. Every page that states
+ * it reads from here, except /mission (first person) and public/llms.txt
+ * (static); change those by hand. Add no other military details.
+ */
+export const FOUNDER_SERVICE =
+  "Enlisted in the U.S. Air Force after 9/11 and served from 2005 to 2014, starting in Security Forces before cross-training to TACP. Spent his last six years attached to the 75th Ranger Regiment.";
+
 /** Ryan's publication — the content engine, hosted off-site. */
 export const FERMENTED_OPINIONS = "https://fermentedopinions.substack.com/";
 

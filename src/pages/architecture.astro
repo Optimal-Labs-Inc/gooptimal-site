@@ -1,0 +1,92 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import ArchitectureDiagram from "../components/ArchitectureDiagram.astro";
+
+// The governed AI gateway in full: the diagram and its four stages. Moved here
+// from the homepage, which keeps a short summary at /#how.
+const flow = [
+  {
+    idx: "01",
+    n: "Authorize",
+    stack: "Cloudflare Access · Okta OIDC",
+    d: "Authenticate the caller, then check the request against a model and resource allowlist. No token is issued for a model you haven't approved.",
+  },
+  {
+    idx: "02",
+    n: "Guard",
+    stack: "NeMo Guardrails · PII/secret detectors",
+    d: "Inline detection on prompt and response for injection, jailbreaks, PII and secret exfiltration. It runs fail-closed, before the call, so a blocked request never reaches the provider.",
+  },
+  {
+    idx: "03",
+    n: "Forward",
+    stack: "LiteLLM keys · Squid egress",
+    d: "Proxy to the approved model, whether commercial, GovCloud or self-hosted, through per-key virtual credentials, with egress pinned to a default-deny allowlist.",
+  },
+  {
+    idx: "04",
+    n: "Prove",
+    stack: "Structured JSON · Postgres",
+    d: "Write a structured audit row joined by request ID. Reviewers read it directly, on your retention, in your account.",
+  },
+];
+
+const pageSchema = {
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  headline: "Governed AI gateway reference architecture",
+  url: "https://gooptimal.io/architecture/",
+  description:
+    "How the governed AI gateway works: every request is authorized, checked by guardrails, forwarded only to approved models, and recorded in one audit row.",
+  author: { "@type": "Organization", name: "Optimal", url: "https://gooptimal.io" },
+  publisher: { "@type": "Organization", name: "Optimal", url: "https://gooptimal.io" },
+};
+---
+
+<Layout
+  title="Governed AI gateway architecture | Optimal"
+  description="How the governed AI gateway works: every request is authorized, checked by guardrails, forwarded only to approved models, and recorded in one audit row. Open source, and deployed in your environment."
+  keywords="secure AI gateway, governed AI, Zero Trust AI, AI guardrails, default-deny egress, AI audit trail, air-gapped AI, LiteLLM, NeMo Guardrails"
+  breadcrumbs={[{ name: "Home", href: "/" }]}
+  jsonLd={[pageSchema]}
+>
+  <Header />
+
+  <section class="section arch-page relative">
+    <div class="glow"></div>
+    <div class="container z">
+      <div class="head">
+        <span class="eyebrow">Architecture</span>
+        <h1 class="h2">Agents in. Approved resources out.<br />Everything in between, governed.</h1>
+        <p class="lead">The governed AI gateway behind <strong>9line</strong> and our engineering work. It is the same open-source Zero Trust design we stand up in your environment, and you can run it today.</p>
+        <div class="ctas">
+          <a class="btn btn-ghost" href="/nineline">See 9line running →</a>
+          <a class="inline-link" href="https://github.com/optimal-cyber/AI-Gateway">Read the source on GitHub ↗</a>
+        </div>
+      </div>
+      <ArchitectureDiagram steps={flow} />
+      <p class="muted note">No wrapper and no SDK rewrite. Point your existing OpenAI- or Anthropic-compatible client at the gateway and every call is governed and logged.</p>
+      <div class="ctas end">
+        <a class="btn btn-primary" href="/contact">Book a scoping call</a>
+        <a class="btn btn-ghost" href="/use-cases/air-gapped">Running it air-gapped →</a>
+      </div>
+    </div>
+  </section>
+
+  <Footer />
+</Layout>
+
+<style>
+  .arch-page { padding-top: clamp(56px, 8vw, 104px); }
+  .head { max-width: 62ch; }
+  .head .eyebrow { margin-bottom: 20px; }
+  .head .lead { margin-top: 18px; }
+  .head strong { color: var(--text); }
+  .ctas { margin-top: 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 18px; }
+  .ctas.end { margin-top: 34px; }
+  .inline-link { color: var(--sunset); font-weight: 600; }
+  .inline-link:hover { color: var(--ember); }
+  .note { margin-top: 26px; font-size: 14px; max-width: 70ch; }
+</style>

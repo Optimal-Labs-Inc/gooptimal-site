@@ -7,8 +7,9 @@ import VetBadge from "../components/VetBadge.astro";
 
 // The mission, in the founder's voice. Service facts are limited to what Ryan
 // has approved for public use: Air Force 2005 to 2014, enlisted after 9/11,
-// Security Forces, deployments to Afghanistan, Iraq and the Middle East, and
-// service-disabled veteran. No clearances, units, or commands, by his request.
+// starting in Security Forces before cross-training to TACP, last six years
+// attached to the 75th Ranger Regiment, deployments to Afghanistan, Iraq and
+// the Middle East, and service-disabled veteran. Add no other military details.
 
 const missionSchema = {
   "@context": "https://schema.org",
@@ -39,7 +40,6 @@ const missionSchema = {
   <section class="hero relative">
     <div class="glow"></div>
     <GatewayCanvas variant="hero" />
-    <div class="hero-scrim" aria-hidden="true"></div>
     <div class="container z">
       <span class="eyebrow">Mission</span>
       <h1 class="display">Protect America, our allies,<br /><span class="grad">and the infrastructure they depend on.</span></h1>
@@ -57,10 +57,11 @@ const missionSchema = {
 
       <article class="letter">
         <p>
-          I enlisted in the Air Force after September 11. From 2005 to 2014 I served in Security
-          Forces and deployed to Afghanistan, Iraq and across the Middle East. The work was
-          protecting people and the bases they operated from. I came home a service-disabled
-          veteran, with a clear picture of what a defended perimeter looks like and what it costs
+          I enlisted in the U.S. Air Force after 9/11 and served from 2005 to 2014. I started in
+          Security Forces, where the work was protecting people and the bases they operated from,
+          before cross-training to TACP. I spent my last six years attached to the 75th Ranger
+          Regiment. I deployed to Afghanistan, Iraq and across the Middle East. I came home a
+          service-disabled veteran, with a clear picture of what a defended perimeter looks like and what it costs
           to hold one.
         </p>
         <p>
@@ -131,10 +132,6 @@ const missionSchema = {
   .hero { padding: clamp(72px, 11vw, 130px) 0 clamp(36px, 5vw, 60px); }
   .hero .eyebrow { margin-bottom: 22px; }
   .hero h1 { max-width: 20ch; }
-  .hero-scrim {
-    position: absolute; inset: 0; z-index: 1; pointer-events: none;
-    background: linear-gradient(90deg, rgba(8,9,13,0.92) 0%, rgba(8,9,13,0.66) 52%, rgba(8,9,13,0) 82%);
-  }
 
   .letter-wrap { border-top: 1px solid var(--rule); }
   .letter-grid { display: grid; gap: 34px; }

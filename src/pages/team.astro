@@ -4,6 +4,7 @@ import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import GatewayCanvas from "../components/GatewayCanvas.astro";
 import VetBadge from "../components/VetBadge.astro";
+import { FOUNDER_SERVICE } from "../data/company.ts";
 
 // ---------------------------------------------------------------------------
 // Leadership facts. Everything rendered below is asserted publicly on a site
@@ -18,7 +19,7 @@ import VetBadge from "../components/VetBadge.astro";
 // TODO: Ryan to confirm each `detail` below, then delete the ones that don't apply.
 // ---------------------------------------------------------------------------
 const service: { label: string; detail: string }[] = [
-  { label: "U.S. Air Force, 2005 to 2014", detail: "Security Forces · enlisted after 9/11" },
+  { label: "U.S. Air Force, 2005 to 2014", detail: FOUNDER_SERVICE },
   { label: "Deployments", detail: "Afghanistan, Iraq and across the Middle East" },
   { label: "Service-disabled veteran", detail: "Founder of an SBA-certified SDVOSB" },
 ];
