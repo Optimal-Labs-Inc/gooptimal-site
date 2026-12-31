@@ -185,6 +185,7 @@ const ninelineSchema = {
           <span class="f-label">noise eliminated</span>
         </div>
       </div>
+      <p class="muted scan-note">Results from a 9line reference scan.</p>
       <p class="muted funnel-note">
         Of {funnel.raw} raw findings, {funnel.queue} survive to the action queue. Of 8 findings on the
         CISA Known Exploited Vulnerabilities list, only {funnel.kev} are reachable in this deployment
@@ -349,7 +350,8 @@ const ninelineSchema = {
   }
   .f-pct { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.6rem, 4vw, 2.4rem); color: var(--seafoam); line-height: 1; }
   .f-reduction .f-label { text-align: right; }
-  .funnel-note { margin: 30px auto 0; max-width: 74ch; font-size: 14.5px; line-height: 1.75; text-align: center; }
+  .scan-note { margin-top: 18px; font-size: 13.5px; text-align: center; }
+  .funnel-note { margin: 22px auto 0; max-width: 74ch; font-size: 14.5px; line-height: 1.75; text-align: center; }
 
   /* MECHANISMS */
   .mech-grid { display: grid; gap: 20px; margin-top: 42px; }
