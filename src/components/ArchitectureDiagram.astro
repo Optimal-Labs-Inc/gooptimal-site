@@ -48,7 +48,7 @@ const models = ["Azure OpenAI", "Amazon Bedrock", "Google Vertex AI", "Self-host
       >
         <title id="archTitle">Governed AI gateway reference architecture</title>
         <desc id="archDesc">
-          Callers — agents, users, and CI systems — enter a governed boundary that sits in the
+          Callers (agents, users, and CI systems) enter a governed boundary that sits in the
           client's own tenant. Inside it, a request passes Authorize, then Guard, then Forward
           before reaching an approved model. A request that fails the allowlist check at Authorize
           is denied, and a request that trips a guardrail at Guard is blocked before the provider is
@@ -124,7 +124,7 @@ const models = ["Azure OpenAI", "Amazon Bedrock", "Google Vertex AI", "Self-host
           <rect x="275" y="304" width="530" height="72" rx="12" class="node-box" />
           <rect x="275" y="304" width="530" height="3" rx="1.5" class="node-bar" />
           <text x="291" y="330" class="node-ix">04</text>
-          <text x="291" y="352" class="node-t prove-t">Prove<tspan class="node-s"> — one structured audit row, joined by request ID</tspan></text>
+          <text x="291" y="352" class="node-t prove-t">Prove<tspan class="node-s" dx="10">one structured audit row, joined by request ID</tspan></text>
         </g>
 
         <!-- ── APPROVED MODELS ────────────────────────────────────────── -->
@@ -144,7 +144,7 @@ const models = ["Azure OpenAI", "Amazon Bedrock", "Google Vertex AI", "Self-host
     </div>
     <figcaption class="viz-cap muted">
       One governed endpoint. A request that fails at <strong>Authorize</strong> never gets a token,
-      and one that trips a guardrail at <strong>Guard</strong> never reaches the provider — both
+      and one that trips a guardrail at <strong>Guard</strong> never reaches the provider. Both
       still land in the audit row.
     </figcaption>
   </figure>

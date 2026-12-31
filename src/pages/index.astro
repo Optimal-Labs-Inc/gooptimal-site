@@ -4,7 +4,6 @@ import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import GatewayCanvas from "../components/GatewayCanvas.astro";
 import VetBadge from "../components/VetBadge.astro";
-import ArchitectureDiagram from "../components/ArchitectureDiagram.astro";
 import { capabilityStatementHref, FOUNDER_SERVICE } from "../data/company.ts";
 
 const standards = [
@@ -34,7 +33,7 @@ const pillars = [
     body: "9line and the governed gateway both deploy on premises or fully air-gapped. The gateway runs against self-hosted models with guardrails on your own hardware and default-deny egress, and your code, scan data and audit logs stay inside your boundary.",
     points: ["Air-gap capable", "Zero Trust architecture", "Self-hosted models", "Fail-closed by design"],
     links: [
-      { href: "/#how", label: "See the architecture →" },
+      { href: "/architecture", label: "See the architecture →" },
       { href: "/use-cases/air-gapped", label: "On-prem and air-gapped →" },
     ],
   },
@@ -82,33 +81,6 @@ const owasp = [
   ["LLM08", "Vector & Embedding Weaknesses"],
   ["LLM09", "Misinformation"],
   ["LLM10", "Unbounded Consumption"],
-];
-
-const flow = [
-  {
-    idx: "01",
-    n: "Authorize",
-    stack: "Cloudflare Access · Okta OIDC",
-    d: "Authenticate the caller, then check the request against a model and resource allowlist. No token is issued for a model you haven't approved.",
-  },
-  {
-    idx: "02",
-    n: "Guard",
-    stack: "NeMo Guardrails · PII/secret detectors",
-    d: "Inline detection on prompt and response for injection, jailbreaks, PII and secret exfiltration. It runs fail-closed, before the call, so a blocked request never reaches the provider.",
-  },
-  {
-    idx: "03",
-    n: "Forward",
-    stack: "LiteLLM keys · Squid egress",
-    d: "Proxy to the approved model, whether commercial, GovCloud or self-hosted, through per-key virtual credentials, with egress pinned to a default-deny allowlist.",
-  },
-  {
-    idx: "04",
-    n: "Prove",
-    stack: "Structured JSON · Postgres",
-    d: "Write a structured audit row joined by request ID. Reviewers read it directly, on your retention, in your account.",
-  },
 ];
 
 const faqs = [
@@ -321,25 +293,22 @@ const faqSchema = {
     </div>
   </section>
 
-  <!-- ARCHITECTURE / HOW IT WORKS -->
-  <section id="how" class="section how relative">
+  <!-- ARCHITECTURE: summary only. The diagram and stage cards live on /architecture. -->
+  <section id="how" class="section--tight how relative">
     <div class="glow"></div>
     <div class="container z">
       <div class="sec-head wide">
-        <span class="ix">9line · The reference implementation</span>
+        <span class="ix">Architecture</span>
         <h2 class="h2">Agents in. Approved resources out.<br />Everything in between, governed.</h2>
-        <p class="lead" style="margin-top:14px;">The governed AI gateway behind <strong>9line</strong> and our engineering work. It is the same open-source Zero Trust design we stand up in your environment, and you can run it today.</p>
+        <p class="lead" style="margin-top:14px;">Every model call goes through one gateway that authorizes the caller, checks the prompt and response, forwards only to models you approve, and writes an audit record. The design is open source, and we stand it up in your environment.</p>
         <div class="nl-ctas">
-          <a class="btn btn-ghost" href="/nineline">See 9line running →</a>
-          <a class="inline-link" href="https://github.com/optimal-cyber/AI-Gateway">Read the architecture ↗</a>
+          <a class="btn btn-ghost" href="/architecture">See the architecture →</a>
         </div>
       </div>
-      <ArchitectureDiagram steps={flow} />
-      <p class="muted note">No wrapper and no SDK rewrite. Point your existing OpenAI- or Anthropic-compatible client at the gateway and every call is governed and logged.</p>
     </div>
   </section>
 
-            <!-- METHODOLOGY / PROCESS -->
+  <!-- METHODOLOGY / PROCESS -->
   <section id="process" class="section process relative">
     <div class="glow"></div>
     <div class="container z">
@@ -653,7 +622,6 @@ const faqSchema = {
 
   /* ARCHITECTURE */
   .how { background: var(--surface); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
-  .note { margin-top: 26px; font-size: 14px; max-width: 70ch; }
 
   /* BRING YOUR OWN CLOUD */
   .byoc { background: var(--bg); }

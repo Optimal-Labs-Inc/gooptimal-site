@@ -240,6 +240,7 @@ Optimal is eligible for SDVOSB and VOSB set-aside contracts.
 
 - Home: https://gooptimal.io/
 - Mission: https://gooptimal.io/mission
+- Governed AI gateway architecture: https://gooptimal.io/architecture
 - Public sector & healthcare: https://gooptimal.io/public-sector
 - Capability statement: https://gooptimal.io/capability-statement
 - 9line (AI-native supply-chain security): https://gooptimal.io/nineline — live demo: https://9line.gooptimal.io/
