@@ -12,32 +12,31 @@ const standards = [
   "NIST 800-207", "CISA Secure by Design", "SLSA", "ISO 42001",
 ];
 
-// The three pillars: infrastructure that stays up, AI that watches it, and a
-// supply chain you can account for from model to package to pipeline.
+// The three buyer problems, in the buyer's words, with what we do about each.
 const pillars = [
   {
-    tag: "Resilient infrastructure",
-    title: "Built for systems that can't go down",
-    body: "Governed AI infrastructure for defense programs and the systems they protect. One authenticated gateway to the models you approve, fail-closed guardrails, default-deny egress, and an audit trail you own. It runs in your cloud, on premises or fully air-gapped, and keeps operating when something upstream breaks.",
-    points: ["Governed AI gateway", "Zero Trust architecture", "Air-gap capable", "Fail-closed by design"],
-    href: "/#how",
-    cta: "See the architecture →",
+    tag: "9line",
+    title: "\u201cMy scanner gives me 900 findings\u201d",
+    body: "9line reads your codebase and works out which findings an attacker can actually reach, so your team gets a short list to fix. It covers source code, open-source packages, container images and AI models, and records every call as machine-readable evidence.",
+    points: ["Reachability analysis", "VEX evidence", "SBOM & AI-BOM", "Containers to models"],
+    links: [{ href: "/nineline", label: "Explore 9line →" }],
   },
   {
-    tag: "AI threat detection",
-    title: "AI that detects AI threats",
-    body: "Adversaries use AI to find weak points faster, and the AI you deploy adds new ones. Our detection sits inline on every prompt and response and stops injection, jailbreaks, data exfiltration and agent abuse before they reach a model or a system. Then we attack the same systems ourselves to find what detection missed.",
-    points: ["Inline prompt & response detection", "Agent and tool-use monitoring", "Adversarial AI red-teaming", "AI security assessments"],
-    href: "/#process",
-    cta: "How an engagement runs →",
+    tag: "AI security",
+    title: "\u201cWe\u2019re putting AI agents into production\u201d",
+    body: "We assess the agents and the systems around them, then red-team them to show what an attacker could do. Where you need ongoing control, we stand up a governed gateway that authorizes each request, checks prompts and responses for injection and data leaks, and logs every call.",
+    points: ["AI security assessment", "Adversarial AI red-teaming", "Governed AI gateway", "Agent and tool-use monitoring"],
+    links: [{ href: "/#process", label: "How an engagement runs →" }],
   },
   {
-    tag: "Supply chain security",
-    title: "Across the entire stack",
-    body: "A system is only as trustworthy as what it is built from. 9line maps the full supply chain, from source code and open-source packages to container images and AI models. It sorts what an attacker can reach from what is noise and records every call in machine-readable form.",
-    points: ["SBOM & AI-BOM", "Reachability analysis", "VEX evidence", "Containers to models"],
-    href: "/nineline",
-    cta: "Explore 9line →",
+    tag: "On-prem and air-gapped",
+    title: "\u201cWe need this to run air-gapped\u201d",
+    body: "9line and the governed gateway both deploy on premises or fully air-gapped. The gateway runs against self-hosted models with guardrails on your own hardware and default-deny egress, and your code, scan data and audit logs stay inside your boundary.",
+    points: ["Air-gap capable", "Zero Trust architecture", "Self-hosted models", "Fail-closed by design"],
+    links: [
+      { href: "/#how", label: "See the architecture →" },
+      { href: "/use-cases/air-gapped", label: "On-prem and air-gapped →" },
+    ],
   },
 ];
 
@@ -295,14 +294,14 @@ const faqSchema = {
     </div>
   </section>
 
-  <!-- PILLARS: what Optimal does, at a glance -->
+  <!-- PROBLEMS: what buyers come with, and what we do about each -->
   <section id="pillars" class="section pillars relative">
     <div class="glow"></div>
     <div class="container z">
       <div class="sec-head wide">
         <span class="ix">What we do</span>
-        <h2 class="h2">Three capabilities. One mission.</h2>
-        <p class="lead" style="margin-top:14px;">Defense programs and the infrastructure behind them are adopting AI while adversaries use it against them. We build the foundation, the AI that watches it, and the record of what it is made from.</p>
+        <h2 class="h2">Three problems. One mission.</h2>
+        <p class="lead" style="margin-top:14px;">Start with the one that sounds like yours.</p>
       </div>
       <div class="pillar-grid">
         {pillars.map((p) => (
@@ -313,7 +312,9 @@ const faqSchema = {
             <ul class="pillar-points">
               {p.points.map((pt) => <li>{pt}</li>)}
             </ul>
-            <a href={p.href} class="usecase-link">{p.cta}</a>
+            <div class="pillar-links">
+              {p.links.map((l) => <a href={l.href} class="usecase-link">{l.label}</a>)}
+            </div>
           </article>
         ))}
       </div>
@@ -502,7 +503,8 @@ const faqSchema = {
     .pillar .pillar-points { grid-template-columns: 1fr; }
   }
   .pillar { display: flex; flex-direction: column; }
-  .pillar h3 { font-size: 1.4rem; margin: 14px 0 12px; }
+  .pillar .tag { align-self: flex-start; }
+  .pillar h3 { font-size: 1.4rem; line-height: 1.2; margin: 14px 0 12px; }
   .pillar-body { font-size: 14.5px; line-height: 1.7; }
   .pillar-points {
     list-style: none; margin: 20px 0 0; padding: 18px 0 0;
@@ -516,7 +518,8 @@ const faqSchema = {
     content: ""; position: absolute; left: 2px; top: 7px; width: 5px; height: 5px;
     border-radius: 1px; background: var(--sunset); transform: rotate(45deg); opacity: 0.85;
   }
-  .pillar .usecase-link { margin-top: auto; padding-top: 22px; }
+  .pillar-links { margin-top: auto; padding-top: 22px; display: flex; flex-wrap: wrap; gap: 8px 20px; }
+  .pillar .usecase-link { margin-top: 0; }
 
 
   /* HERO */
