@@ -215,6 +215,10 @@ const faqSchema = {
           <span class="t-title muted">AI security assessment client</span>
         </figcaption>
       </figure>
+      <!-- Wording is fixed. Update it only when the listing itself changes:
+           https://www.fedramp.gov/marketplace/products/FR2701857797/
+           Never say authorized, certified, compliant or approved, and never use the FedRAMP logo. -->
+      <p class="fedramp-note">9line is listed on the FedRAMP Marketplace (20x), in initial implementation, not yet certified.</p>
     </div>
   </section>
 
@@ -451,6 +455,8 @@ const faqSchema = {
   .proof-row { margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--rule); display: grid; gap: 18px; }
 
   .proof-band { padding: clamp(32px, 4vw, 52px) 0; background: var(--bg); }
+
+  .fedramp-note { margin-top: 20px; font-size: 15px; line-height: 1.6; color: var(--text); }
 
   /* Says where the 874 / 18 numbers come from, wherever they appear. */
   .scan-note { font-size: 13.5px; line-height: 1.5; color: var(--text-dim); }
