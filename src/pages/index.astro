@@ -172,7 +172,7 @@ const faqSchema = {
 
   <!-- PROOF: the client quote sits directly under the mission strip. -->
   <section id="proof" class="proof-band" aria-label="Proof">
-    <div class="container">
+    <div class="container proof-inner">
       <!-- Client testimonial: wording and attribution approved by the client (Oct 29, 2026). Title only, no name or company. -->
       <figure class="testimonial">
         <blockquote>
@@ -272,7 +272,7 @@ const faqSchema = {
     <div class="container z">
       <div class="sec-head wide">
         <span class="ix">What we do</span>
-        <h2 class="h2">Three problems. One mission.</h2>
+        <h2 class="h2">Three problems.<br />One mission.</h2>
         <p class="lead" style="margin-top:14px;">Start with the one that sounds like yours.</p>
       </div>
       <div class="pillar-grid">
@@ -425,7 +425,12 @@ const faqSchema = {
 
   .proof-band { padding: clamp(32px, 4vw, 52px) 0; background: var(--bg); }
 
-  .fedramp-note { margin-top: 20px; font-size: 15px; line-height: 1.6; color: var(--text); }
+  .proof-inner { display: grid; gap: 22px; }
+  .fedramp-note { font-size: 15px; line-height: 1.6; color: var(--text); }
+  @media (min-width: 960px) {
+    .proof-inner { grid-template-columns: minmax(0, 1fr) 300px; gap: 48px; align-items: center; }
+    .fedramp-note { font-size: 16px; padding-left: 24px; border-left: 1px solid var(--rule-strong); }
+  }
 
   /* Says where the 874 / 18 numbers come from, wherever they appear. */
   .scan-note { font-size: 13.5px; line-height: 1.5; color: var(--text-dim); }
@@ -473,7 +478,7 @@ const faqSchema = {
   }
   .pillar { display: flex; flex-direction: column; }
   .pillar .tag { align-self: flex-start; }
-  .pillar h3 { font-size: 1.4rem; line-height: 1.2; margin: 14px 0 12px; }
+  .pillar h3 { font-size: 1.4rem; line-height: 1.2; text-wrap: balance; margin: 14px 0 12px; }
   .pillar-body { font-size: 14.5px; line-height: 1.7; }
   .pillar-points {
     list-style: none; margin: 20px 0 0; padding: 18px 0 0;
