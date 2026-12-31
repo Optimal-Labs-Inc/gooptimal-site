@@ -198,13 +198,14 @@ ignore instructions, expose data, or take unauthorized actions. It is among the
 most active threats to any organization deploying large language models and
 agents, and it is one of the first things Optimal tests.
 
-**Who does Optimal work with?**
-Operators of critical infrastructure and the teams that build for them, across
-energy and utilities, water, transportation, communications, healthcare,
-financial services, the defense industrial base, and federal, state, local, and
-education agencies. Optimal is an SBA-certified SDVOSB eligible for SDVOSB and
-VOSB set-aside contracts, and works across commercial cloud, government cloud,
-on-premises, and air-gapped networks.
+**Who is Optimal built for?**
+Teams that need to know which security findings matter and keep control of the
+AI they run. Optimal's tools and services are designed for the defense
+industrial base, for government teams, and for operators of critical
+infrastructure in energy and utilities, water, transportation, communications,
+healthcare and financial services. State and local government, utilities,
+healthcare and finance teams can start at https://gooptimal.io/public-sector.
+Optimal is eligible for SDVOSB and VOSB set-aside contracts.
 
 ## Published writing (full text in llms-full.txt)
 
