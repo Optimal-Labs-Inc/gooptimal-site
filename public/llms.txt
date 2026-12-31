@@ -33,8 +33,9 @@
 ## Leadership
 
 - **Ryan Gutwein**: Founder & Chief Executive Officer. Enlisted in the U.S.
-  Air Force after September 11 and served in Security Forces from 2005 to 2014,
-  with deployments to Afghanistan, Iraq and across the Middle East.
+  Air Force after 9/11 and served from 2005 to 2014, starting in Security Forces
+  before cross-training to TACP. Spent his last six years attached to the 75th
+  Ranger Regiment. Deployments to Afghanistan, Iraq and across the Middle East.
   Service-disabled veteran. Mission letter: https://gooptimal.io/mission. Scoping calls and engagement delivery are led by the founder
   directly; there is no layer between the sales conversation and the
   engineering. Profile: https://gooptimal.io/team

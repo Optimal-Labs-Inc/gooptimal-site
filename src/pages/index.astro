@@ -5,7 +5,7 @@ import Footer from "../components/Footer.astro";
 import GatewayCanvas from "../components/GatewayCanvas.astro";
 import VetBadge from "../components/VetBadge.astro";
 import ArchitectureDiagram from "../components/ArchitectureDiagram.astro";
-import { capabilityStatementHref } from "../data/company.ts";
+import { capabilityStatementHref, FOUNDER_SERVICE } from "../data/company.ts";
 
 const standards = [
   "NIST AI RMF", "OWASP LLM Top 10", "MITRE ATLAS", "NIST CSF 2.0",
@@ -393,9 +393,8 @@ const faqSchema = {
           <span class="ix">Who you&rsquo;re hiring</span>
           <h2 class="founder-name">Ryan Gutwein</h2>
           <p class="muted founder-bio">
-            Founder &amp; CEO. Enlisted in the U.S. Air Force after 9/11 and served in Security
-            Forces from 2005 to 2014, with deployments to Afghanistan, Iraq and across the Middle
-            East. Service-disabled veteran, CISSP and CCSP. Ryan runs every scoping call himself.
+            Founder &amp; CEO. {FOUNDER_SERVICE} Deployments to Afghanistan, Iraq and across the
+            Middle East. Service-disabled veteran, CISSP and CCSP. Ryan runs every scoping call himself.
           </p>
           <div class="founder-links">
             <a class="usecase-link" href="/mission">Read the mission →</a>
