@@ -15,7 +15,9 @@
  *   - caps device pixel ratio and pauses when the canvas is off-screen / hidden
  *
  * Per-canvas config via data attributes:
- *   data-variant="hero" | "ambient"   focal (default) vs. dim background
+ *   data-variant="hero" | "ambient"   focal (default) vs. dim background.
+ *                                      A hero canvas is its own column beside the
+ *                                      copy, so the scene is centered and fitted to it.
  *   data-density="1.0"                 particle/node density multiplier
  * ========================================================================== */
 (function () {
@@ -258,8 +260,13 @@
       camera.updateProjectionMatrix();
       wide = (w / h) > 1.15;
       var s = Math.min(1.05, Math.max(0.6, w / 1100));
-      if (wide && !centerAlign) {
-        // Desktop hero: weight the constellation to the right of the copy.
+      if (!ambient) {
+        // Hero: fit the outer shield inside the column at any size.
+        var visH = 2 * camera.position.z * Math.tan(camera.fov * Math.PI / 360);
+        var fit = 0.92 * Math.min(visH, visH * camera.aspect) / 5.56;
+        root.position.set(0, 0, 0);
+        spin.scale.setScalar(Math.min(1.05, fit));
+      } else if (wide && !centerAlign) {
         root.position.set(1.85, 0, 0);
         spin.scale.setScalar(s);
       } else if (centerAlign) {
@@ -267,11 +274,13 @@
         root.position.set(0, 0, 0);
         spin.scale.setScalar(s);
       } else {
-        // Narrow hero: tuck the scene lower so it sits behind the CTAs,
-        // not the headline/paragraph, and keep it smaller.
+        // Narrow backdrop: lower and smaller.
         root.position.set(0, -1.9, 0);
         spin.scale.setScalar(s * 0.78);
       }
+      // Resizing clears the canvas. With no animation loop running, redraw the
+      // still frame here or reduced-motion visitors get an empty canvas.
+      if (prefersReducedMotion) renderer.render(scene, camera);
     }
 
     // --- Pointer parallax ---------------------------------------------------
@@ -347,18 +356,19 @@
     }
 
     function start() {
-      if (running) return;
+      // Checked here because the visibility observers call start() too.
+      if (running || prefersReducedMotion) return;
       running = true;
       last = 0;
       rafId = requestAnimationFrame(frame);
     }
 
     // --- Boot ---------------------------------------------------------------
-    resize();
     placeParticles();
+    if (prefersReducedMotion) spin.rotation.y = 0.5;
+    resize();
     if (prefersReducedMotion) {
       // Single static, composed frame — no animation loop.
-      spin.rotation.y = 0.5;
       renderer.render(scene, camera);
     } else {
       start();
@@ -373,11 +383,21 @@
     if (!canvases.length) return;
     if (!supportsWebGL()) return; // graceful fallback: the SVG watermark remains
 
-    loadThree().then(function (THREE) {
-      canvases.forEach(function (canvas) {
-        try { initScene(THREE, canvas); }
-        catch (e) { /* leave the static watermark fallback in place */ }
-      });
-    }).catch(function () { /* CDN blocked / offline — fallback remains */ });
+    // Start only canvases that are laid out. A hero globe hidden on a narrow
+    // screen costs nothing, and starts if the window is later widened.
+    function boot() {
+      var visible = canvases.filter(function (c) { return c.offsetWidth > 0; });
+      if (!visible.length) return;
+      canvases = canvases.filter(function (c) { return visible.indexOf(c) === -1; });
+      loadThree().then(function (THREE) {
+        visible.forEach(function (canvas) {
+          try { initScene(THREE, canvas); }
+          catch (e) { /* leave the static watermark fallback in place */ }
+        });
+      }).catch(function () { /* CDN blocked / offline — fallback remains */ });
+      if (!canvases.length) window.removeEventListener('resize', boot);
+    }
+    window.addEventListener('resize', boot);
+    boot();
   });
 })();

@@ -138,8 +138,8 @@ const models = ["Azure OpenAI", "Amazon Bedrock", "Google Vertex AI", "Self-host
         <!-- default-deny egress — branches off the outbound path, since it is
              Forward's allowlist that drops the destination, not the audit sink -->
         <path d="M860 158 L 860 376" class="denyline" marker-end="url(#arwDim)" />
-        <text x="860" y="400" class="deny-t">✗ every other destination</text>
-        <text x="860" y="416" class="deny-s">dropped at the egress allowlist</text>
+        <text x="842" y="400" class="deny-t egress">✗ every other destination</text>
+        <text x="842" y="416" class="deny-s egress">dropped at the egress allowlist</text>
       </svg>
     </div>
     <figcaption class="viz-cap muted">
@@ -184,7 +184,10 @@ const models = ["Azure OpenAI", "Amazon Bedrock", "Google Vertex AI", "Self-host
   .chip-t { font-size: 12.5px; fill: var(--text-dim); text-anchor: middle; }
   .model-t { font-size: 13px; fill: var(--text-dim); }
   .deny-t { font-size: 11.5px; fill: var(--text-faint); text-anchor: middle; }
-  .deny-s { font-size: 10.5px; fill: var(--text-faint); opacity: 0.72; text-anchor: middle; }
+  .deny-s { font-size: 10.5px; fill: var(--text-faint); text-anchor: middle; }
+
+  /* Starts right of the boundary, so the label does not cross its dashed edge. */
+  .egress { text-anchor: start; }
 
   /* ── SVG shapes ───────────────────────────────────────────────────── */
   .chip rect { fill: var(--surface-2); stroke: var(--rule); stroke-width: 1; }

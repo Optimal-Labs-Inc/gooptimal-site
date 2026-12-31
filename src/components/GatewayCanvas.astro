@@ -5,11 +5,15 @@
  * `.z` content. The engine (public/js/gateway-3d.js) lazy-loads three.js only
  * when a [data-gateway-3d] canvas is present, honors prefers-reduced-motion,
  * and silently no-ops where WebGL is unavailable.
+ *
+ * The hero globe never sits behind text: from 960px up it gets its own column
+ * to the right of the copy, and below that there is no room, so it is hidden
+ * (and three.js is not downloaded for it).
  */
 interface Props {
-  /** "hero" (focal, right-weighted) or "ambient" (dim section backdrop). */
+  /** "hero" (focal, in its own right-hand column) or "ambient" (dim section backdrop). */
   variant?: "hero" | "ambient";
-  /** "center" keeps the constellation centered instead of right-weighted. */
+  /** Only affects "ambient": keeps the constellation centered. */
   align?: "center";
   /** Particle/node density multiplier (default 1). */
   density?: number;
@@ -36,5 +40,30 @@ const { variant = "hero", align, density } = Astro.props;
     pointer-events: none;
     opacity: 0;
     transition: opacity 1.2s ease;
+  }
+
+  /* Backdrops do sit behind text, so they are dimmed enough to keep body copy
+     above 4.5:1 even over the brightest node. A mask, because the engine sets
+     opacity inline. */
+  .gateway-canvas[data-variant="ambient"] {
+    -webkit-mask-image: linear-gradient(rgba(0, 0, 0, 0.22), rgba(0, 0, 0, 0.22));
+    mask-image: linear-gradient(rgba(0, 0, 0, 0.22), rgba(0, 0, 0, 0.22));
+  }
+
+  /* Hero layout. --content is the inner width of .container; the copy gets 58%
+     of it and the globe takes everything to the right of that. */
+  .gateway-canvas[data-variant="hero"] { display: none; }
+  @media (min-width: 960px) {
+    .gateway-canvas[data-variant="hero"] {
+      --content: (min(100%, var(--maxw)) - 48px);
+      --globe-left: calc((100% - min(100%, var(--maxw))) / 2 + 24px + var(--content) * 0.58 + 16px);
+      display: block; inset: 0 auto 0 var(--globe-left);
+      width: calc(100% - var(--globe-left));
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%);
+      mask-image: linear-gradient(90deg, transparent, #000 14%);
+    }
+    :global(.hero:has(> .gateway-canvas[data-variant="hero"]) > .container) {
+      padding-right: calc(24px + (min(100%, var(--maxw)) - 48px) * 0.42);
+    }
   }
 </style>

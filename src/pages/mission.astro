@@ -40,7 +40,6 @@ const missionSchema = {
   <section class="hero relative">
     <div class="glow"></div>
     <GatewayCanvas variant="hero" />
-    <div class="hero-scrim" aria-hidden="true"></div>
     <div class="container z">
       <span class="eyebrow">Mission</span>
       <h1 class="display">Protect America, our allies,<br /><span class="grad">and the infrastructure they depend on.</span></h1>
@@ -133,10 +132,6 @@ const missionSchema = {
   .hero { padding: clamp(72px, 11vw, 130px) 0 clamp(36px, 5vw, 60px); }
   .hero .eyebrow { margin-bottom: 22px; }
   .hero h1 { max-width: 20ch; }
-  .hero-scrim {
-    position: absolute; inset: 0; z-index: 1; pointer-events: none;
-    background: linear-gradient(90deg, rgba(8,9,13,0.92) 0%, rgba(8,9,13,0.66) 52%, rgba(8,9,13,0) 82%);
-  }
 
   .letter-wrap { border-top: 1px solid var(--rule); }
   .letter-grid { display: grid; gap: 34px; }

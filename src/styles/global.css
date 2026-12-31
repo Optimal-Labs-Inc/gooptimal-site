@@ -9,8 +9,9 @@
 
   /* Text */
   --text: #eef1f7;
-  --text-dim: #9aa3b2;
-  --text-faint: #6b7382;
+  /* Both clear WCAG AA (4.5:1) on every surface above, --surface-3 included. */
+  --text-dim: #b4bccb;
+  --text-faint: #98a1b1;
 
   /* Brand — Optimal sunset on midnight */
   --sunset: #ff8a3d;
@@ -131,7 +132,8 @@ p { margin: 0; }
 .z { position: relative; z-index: 1; }
 
 @media (prefers-reduced-motion: reduce) {
-  * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  .btn:hover, .card:hover { transform: none; }
 }
 
 /* ---- Prose (rendered Markdown article body) ---- */

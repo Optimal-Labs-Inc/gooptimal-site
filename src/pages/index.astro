@@ -137,7 +137,6 @@ const faqSchema = {
   <section class="hero relative">
     <div class="glow"></div>
     <GatewayCanvas variant="hero" />
-    <div class="hero-scrim" aria-hidden="true"></div>
     <div class="container z">
       <span class="eyebrow">Defense · Allies · Critical infrastructure</span>
       <h1 class="display">874 findings. <br /><span class="grad">18 that matter.</span></h1>
@@ -416,11 +415,6 @@ const faqSchema = {
     .ms-inner { grid-template-columns: auto 1fr auto; gap: 28px; }
   }
 
-  /* Keeps hero copy legible over the brightest part of the constellation. */
-  .hero-scrim {
-    position: absolute; inset: 0; z-index: 1; pointer-events: none;
-    background: linear-gradient(90deg, rgba(8,9,13,0.92) 0%, rgba(8,9,13,0.66) 52%, rgba(8,9,13,0) 82%);
-  }
   .proof-row { margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--rule); display: grid; gap: 18px; }
 
   .proof-band { padding: clamp(32px, 4vw, 52px) 0; background: var(--bg); }
@@ -497,7 +491,7 @@ const faqSchema = {
 
 
   /* HERO */
-  .hero { padding: clamp(72px, 12vw, 150px) 0 clamp(48px, 7vw, 90px); }
+  .hero { padding: clamp(56px, 7vw, 100px) 0 clamp(44px, 5vw, 72px); }
   .hero .eyebrow { margin-bottom: 22px; }
   .hero h1 { margin-bottom: 24px; }
   .hero .lead { font-size: clamp(17px, 2.2vw, 21px); }
