@@ -3,12 +3,12 @@ import Layout from "../../layouts/Layout.astro";
 import Header from "../../components/Header.astro";
 import Footer from "../../components/Footer.astro";
 import GatewayCanvas from "../../components/GatewayCanvas.astro";
+import { BRIEFING_URL } from "../../data/company.ts";
 
 // Two one-page executive advisories for outreach. Ungated on purpose: these
 // go to people we are already contacting, so the PDF is a direct download.
 // Short link: /2027 redirects here (see astro.config.mjs).
 
-const CALENDLY = "https://calendly.com/ryan-gooptimal/30min";
 const AS_OF = "2026-12-10";
 
 const briefs = [
@@ -85,7 +85,7 @@ const schema = {
       </div>
 
       <div class="foot">
-        <a class="btn btn-ghost" href={CALENDLY} target="_blank" rel="noopener">Book a call →</a>
+        <a class="btn btn-ghost" href={BRIEFING_URL} target="_blank" rel="noopener">Book a call →</a>
         <p class="muted note">
           Figures current as of December 10, 2026. Budget and stopgap figures are proposals, not enacted funding.
         </p>

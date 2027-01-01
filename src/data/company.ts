@@ -33,6 +33,9 @@ export const capabilityStatementHref = pending(CAPABILITY_STATEMENT_URL)
 // and shows an honest "available on request" line while it is empty.
 export const PAST_PERFORMANCE: { title: string; detail: string }[] = [];
 
+/** The free 30-minute briefing. One constant so the booking link changes in one place. */
+export const BRIEFING_URL = "https://calendly.com/ryan-gooptimal/30min";
+
 /** Ryan's publication — the content engine, hosted off-site. */
 export const FERMENTED_OPINIONS = "https://fermentedopinions.substack.com/";
 

@@ -243,6 +243,7 @@ on-premises, and air-gapped networks.
 - 9line (AI-native supply-chain security): https://gooptimal.io/nineline — live demo: https://9line.gooptimal.io/
 - Team / leadership: https://gooptimal.io/team
 - Field notes (blog): https://gooptimal.io/blog
+- Free 30-minute briefing: https://calendly.com/ryan-gooptimal/30min
 - Contact / book a scoping call: https://gooptimal.io/contact
 - Use case — Regulated cloud: https://gooptimal.io/use-cases/regulated-cloud
 - Use case — On-prem & air-gapped: https://gooptimal.io/use-cases/air-gapped
